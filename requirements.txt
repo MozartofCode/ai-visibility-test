@@ -1,0 +1,6 @@
+openai>=1.60
+anthropic>=0.50
+groq>=0.20
+pyyaml>=6.0
+python-dotenv>=1.0
+pytest>=8.0

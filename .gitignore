@@ -1,0 +1,9 @@
+# secrets — never commit
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# fake data stays local so it can never be mistaken for real results
+data/mock/
