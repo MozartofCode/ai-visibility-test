@@ -7,6 +7,7 @@ import os
 from dotenv import load_dotenv
 
 from aivis.config import load_config
+from aivis import extract
 from aivis.runner import plan_calls, run_calls, total_spent
 from aivis.store import data_dir, latest_by_call, read_jsonl
 
@@ -66,7 +67,7 @@ def cmd_status(cfg: dict, mock: bool) -> None:
 def main() -> None:
     load_dotenv()
     ap = argparse.ArgumentParser(prog="aivis", description="AI visibility study")
-    ap.add_argument("command", choices=["pilot", "run", "status"])
+    ap.add_argument("command", choices=["pilot", "run", "status", "extract", "sample", "score", "report"])
     ap.add_argument("--mock", action="store_true", help="fake data, no API calls, no cost")
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
@@ -74,9 +75,19 @@ def main() -> None:
     banner(args.mock)
     if args.command == "status":
         return cmd_status(cfg, args.mock)
+    if args.command == "sample":
+        return print("Wrote", extract.export_sample(cfg, args.mock),
+                     "\nFill in the two y/n columns, save, then run: python -m aivis score")
+    if args.command == "score":
+        return print(extract.score_sample(args.mock))
+    if args.command == "report":
+        from aivis.report import build_report
+        return print("Wrote", build_report(cfg, args.mock))
     if not args.mock:
         check_keys(cfg)
     if args.command == "pilot":
         cmd_pilot(cfg, args.mock)
+    elif args.command == "extract":
+        extract.run_extraction(cfg, args.mock, total_spent(args.mock))
     else:
         print(run_calls(cfg, plan_calls(cfg), args.mock))
