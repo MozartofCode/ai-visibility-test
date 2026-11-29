@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --ink:#1c1f23; --muted:#626a73; --line:#e3e6ea; --bg:#f7f8fa; --card:#fff;
+          --accent:#0f6e6e; --accent-soft:#d5ecea; --focus:#b4540a; --focus-soft:#fbe9d8; --bad:#a1262b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:-.01em; }
+  h2 { font-size:19px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin:0 0 18px; }
+  .mock { background:repeating-linear-gradient(45deg,#a1262b,#a1262b 14px,#8a1f24 14px,#8a1f24 28px);
+          color:#fff; font-weight:700; text-align:center; padding:12px; border-radius:10px; margin-bottom:18px; letter-spacing:.04em; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:22px; } .stat span { color:var(--muted); font-size:13px; }
+  .filters { position:sticky; top:0; z-index:5; display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+             background:var(--bg); padding:10px 0; margin-bottom:8px; }
+  select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; max-width:100%; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.focus td { background:var(--focus-soft); font-weight:600; }
+  .chart-row { display:grid; grid-template-columns:150px 1fr 70px; gap:10px; align-items:center; margin:5px 0; font-size:14px; }
+  .bar { position:relative; height:18px; background:#eef0f3; border-radius:4px; overflow:hidden; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; background:var(--accent-soft); }
+  .bar i.top { background:var(--accent); }
+  .chart-row.focus .bar i { background:var(--focus-soft); } .chart-row.focus .bar i.top { background:var(--focus); }
+  .chart-row.focus { font-weight:600; }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; margin:1px 2px 1px 0; background:#eef0f3; }
+  .chip.recommended { background:var(--accent-soft); } .chip.warned_against { background:#f6d9da; color:var(--bad); }
+  tr.click { cursor:pointer; } tr.click:hover td { background:#f2f5f7; }
+  dialog { max-width:760px; width:92vw; border:none; border-radius:12px; padding:0; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  dialog::backdrop { background:rgba(20,24,28,.45); }
+  .dlg-head { display:flex; justify-content:space-between; align-items:start; padding:18px 22px; border-bottom:1px solid var(--line); }
+  .dlg-body { padding:18px 22px; max-height:70vh; overflow:auto; }
+  .answer { white-space:pre-wrap; background:var(--bg); border-radius:8px; padding:14px; font-size:14px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .meta { color:var(--muted); font-size:13px; }
+  .commentary { border:2px dashed var(--focus); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px){ .grid2{grid-template-columns:1fr;} .chart-row{grid-template-columns:100px 1fr 60px;} }
+  ul.methods li { margin-bottom:6px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="mockBanner" class="mock" hidden>MOCK DATA — FAKE ANSWERS FOR TESTING. NOT REAL RESULTS.</div>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+
+  <div class="card"><div class="stats" id="stats"></div></div>
+
+  <div class="filters">
+    <label>Model <select id="fModel"></select></label>
+    <label>Question <select id="fQuestion"></select></label>
+    <span class="meta" id="nNote"></span>
+  </div>
+
+  <div class="card">
+    <h2>Brands</h2>
+    <p class="hint">Counts are out of valid answers for the current filter. "Mentioned" includes any stance; the focus brand is highlighted and always shown.</p>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Top pick</span><span><i style="background:var(--accent-soft)"></i>Mentioned (incl. top pick)</span></div>
+    <div id="chart"></div>
+  </div>
+
+  <div class="card">
+    <h2>Summary table</h2>
+    <table><thead><tr><th>Brand</th><th>Mentioned</th><th>Recommended</th><th>Warned against</th><th>Top pick</th></tr></thead>
+    <tbody id="summary"></tbody></table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Consistency across repeats</h2>
+      <p class="hint">Same model, same question, asked again. "Same top pick" = repeats matching the most common top pick. "Brand overlap" = average share of brands two repeats have in common (1.00 = identical lists).</p>
+      <table><thead><tr><th>Model</th><th>Q</th><th>Most common top pick</th><th>Brand overlap</th></tr></thead><tbody id="consistency"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Agreement between models</h2>
+      <p class="hint">Each model's most common top pick per question. "Core overlap" compares brands each model names in at least half its repeats.</p>
+      <table><thead id="agreeHead"></thead><tbody id="agreement"></tbody></table>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Most cited websites</h2>
+      <p class="hint">Answers citing each site at least once (follows the filters).</p>
+      <table><thead><tr><th>Website</th><th>Answers</th></tr></thead><tbody id="domains"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Failed or excluded runs</h2>
+      <p class="hint" id="excludedNote"></p>
+      <table><thead><tr><th>Call</th><th>Reason</th></tr></thead><tbody id="excluded"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Raw answers</h2>
+    <p class="hint">Click a row to read the full answer, extracted brands and cited sources (follows the filters).</p>
+    <table><thead><tr><th>Model</th><th>Q</th><th>Run</th><th>Top pick</th><th>Brands in order</th></tr></thead><tbody id="answers"></tbody></table>
+  </div>
+
+  <div class="card commentary">
+    <h2>Author's commentary</h2>
+    __COMMENTARY__
+  </div>
+
+  <div class="card">
+    <h2>Methods and limitations</h2>
+    <ul class="methods" id="methods"></ul>
+  </div>
+</div>
+
+<dialog id="dlg"><div class="dlg-head"><div><h2 id="dTitle"></h2><div class="meta" id="dMeta"></div></div><button onclick="dlg.close()">Close</button></div><div class="dlg-body" id="dBody"></div></dialog>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent), M = D.meta;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const of = (k, n) => `${k} of ${n}`;
+const qLabel = i => `Q${i + 1}`;
+
+$('mockBanner').hidden = !M.mock;
+$('title').textContent = `Which ${M.category} brands do AI models recommend?`;
+$('subtitle').textContent = `Focus brand: ${M.focus} · Location: ${M.location} · Calls ${M.first_call.slice(0,10)} to ${M.last_call.slice(0,10)} · Generated ${M.generated}`;
+$('stats').innerHTML = [
+  [M.models.length, 'models'], [M.questions.length, 'questions'], [M.repeats, 'repeats each'],
+  [of(M.valid, M.planned), 'valid answers'], ['$' + M.spent.toFixed(2), 'API cost']
+].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+
+$('fModel').innerHTML = '<option value="all">All models</option>' + M.models.map(m => `<option>${esc(m)}</option>`).join('');
+$('fQuestion').innerHTML = '<option value="all">All questions</option>' + M.questions.map((q, i) => `<option value="${i}">${qLabel(i)}: ${esc(q)}</option>`).join('');
+
+function render() {
+  const m = $('fModel').value, q = $('fQuestion').value, v = D.views[`${m}|${q}`], n = v.n;
+  $('nNote').textContent = `${n} valid answers`;
+  let brands = v.brands.slice();
+  if (!brands.some(b => b.brand === M.focus)) brands.push({brand: M.focus, n, mentioned: 0, recommended: 0, warned_against: 0, top_pick: 0});
+  const isF = b => b.brand === M.focus ? 'focus' : '';
+  $('summary').innerHTML = brands.map(b => `<tr class="${isF(b)}"><td>${esc(b.brand)}</td><td class="num">${of(b.mentioned, n)}</td><td class="num">${of(b.recommended, n)}</td><td class="num">${of(b.warned_against, n)}</td><td class="num">${of(b.top_pick, n)}</td></tr>`).join('') || '<tr><td colspan="5">No data</td></tr>';
+  const shown = brands.slice(0, 12); if (!shown.some(isF)) shown.push(brands.find(isF));
+  $('chart').innerHTML = shown.map(b => { const pct = x => n ? (100 * x / n) : 0; return `<div class="chart-row ${isF(b)}"><span>${esc(b.brand)}</span><div class="bar" title="mentioned ${of(b.mentioned,n)}, top pick ${of(b.top_pick,n)}"><i style="width:${pct(b.mentioned)}%"></i><i class="top" style="width:${pct(b.top_pick)}%"></i></div><span class="meta">${b.top_pick}/${b.mentioned}/${n}</span></div>`; }).join('');
+  $('domains').innerHTML = v.domains.map(d => `<tr><td>${esc(d.domain)}</td><td class="num">${of(d.answers, d.n)}</td></tr>`).join('') || '<tr><td colspan="2">No citations</td></tr>';
+  const keep = a => (m === 'all' || a.model_requested === m) && (q === 'all' || a.q_index == q);
+  const list = D.answers.filter(keep);
+  $('answers').innerHTML = list.map(a => `<tr class="click" data-id="${esc(a.call_id)}"><td>${esc(a.model_requested)}</td><td>${qLabel(a.q_index)}</td><td>${a.repeat}</td><td>${esc(a.top_pick)}</td><td>${a.brands.map(b => `<span class="chip ${b.stance}">${esc(b.brand)}</span>`).join('')}</td></tr>`).join('');
+  const cons = D.consistency.filter(c => (m === 'all' || c.model === m) && (q === 'all' || c.q_index == q));
+  $('consistency').innerHTML = cons.map(c => `<tr><td>${esc(c.model)}</td><td>${qLabel(c.q_index)}</td><td>${esc(c.modal_top_pick)} <span class="meta">(${of(c.modal_top_pick_count, c.n)})</span></td><td class="num">${c.brand_overlap ?? '—'}</td></tr>`).join('');
+}
+
+$('agreeHead').innerHTML = `<tr><th>Q</th>${M.models.map(m => `<th>${esc(m)}</th>`).join('')}<th>Same?</th><th>Core overlap</th></tr>`;
+$('agreement').innerHTML = D.agreement.map(a => `<tr><td title="${esc(M.questions[a.q_index])}">${qLabel(a.q_index)}</td>${M.models.map(m => `<td>${esc(a.modal_top_by_model[m] ?? '—')}</td>`).join('')}<td>${a.same_top_pick ? 'yes' : 'no'}</td><td class="num">${a.core_brand_overlap ?? '—'}</td></tr>`).join('');
+$('excludedNote').textContent = `${D.excluded.length} excluded · ${D.no_search.length} valid answers where no web search ran (kept, flagged in the raw answer).`;
+$('excluded').innerHTML = D.excluded.map(e => `<tr><td>${esc(e.call_id)}</td><td>${esc(e.reason)}</td></tr>`).join('') || '<tr><td colspan="2">None</td></tr>';
+
+$('answers').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+  const a = D.answers.find(x => x.call_id === tr.dataset.id);
+  $('dTitle').textContent = `${a.model_requested} · ${qLabel(a.q_index)} · run ${a.repeat}`;
+  $('dMeta').textContent = `Returned model: ${a.model_version} · ${a.timestamp} · search ${a.search_used ? `used (${a.search_count}x)` : 'NOT used'} · location ${a.location_applied ? 'applied' : 'not supported'} · tokens ${a.input_tokens}/${a.output_tokens} · $${(a.cost_usd||0).toFixed(4)}`;
+  $('dBody').innerHTML = `<p><b>Question:</b> ${esc(M.questions[a.q_index])}</p><div class="answer">${esc(a.answer_text)}</div>
+    <p><b>Top pick:</b> ${esc(a.top_pick)}</p><p><b>Brands in order:</b> ${a.brands.map(b => `<span class="chip ${b.stance}">${esc(b.brand)} · ${b.stance.replace('_',' ')}</span>`).join(' ') || 'none'}</p>
+    ${a.unverified.length ? `<p class="meta">Dropped (not found in text): ${a.unverified.map(esc).join(', ')}</p>` : ''}
+    <p><b>Cited sources:</b></p><ul>${a.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('') || '<li>none</li>'}</ul>`;
+  dlg.showModal();
+});
+
+const rev = D.review, revTxt = rev ? `Hand check of a random sample: brand lists wrong in ${of(rev.brands.wrong, rev.brands.reviewed)} answers, top pick wrong in ${of(rev.top_pick.wrong, rev.top_pick.reviewed)}.` : 'Hand check of extraction: not yet completed.';
+$('methods').innerHTML = [
+  `Each question was sent word for word, as a new conversation with no system prompt, to ${M.models.join(', ')} with each provider's built-in web search enabled and location set to ${M.location} where supported. Each model saw each question ${M.repeats} times, in shuffled order. The focus brand was never mentioned to the tested models.`,
+  `Brands, their stance (recommended, warned against, passing mention) and the top pick were extracted by ${M.extractor} and then checked by code: every brand must appear in the answer text, names are merged through an editable alias list, and order is taken from the text. If an answer had no clear single winner, the top pick is "none".`,
+  revTxt,
+  'API results may differ from what people see in consumer chat apps, which can use different models, system prompts, personalization and search settings.',
+  'This is one point in time. Model versions, search indexes and answers change.',
+  `The sample is small (${M.repeats} repeats per question per model). Differences of one or two counts may be noise.`,
+  'This measures what AI models recommend, not what people buy, and it does not show why a model recommends a brand.',
+  'No single "visibility score" is reported on purpose: counts are shown as they are.'
+].map(t => `<li>${esc(t)}</li>`).join('');
+
+$('fModel').onchange = $('fQuestion').onchange = render;
+render();
+</script>
+</body>
+</html>
