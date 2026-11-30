@@ -40,7 +40,7 @@ response. That shared shape is why nothing after this step cares which company a
 
 ## 4. `extract.py`: from text to brands
 Two halves, kept apart on purpose:
-1. **Reader** (`claude-haiku-5-5`, temperature 0) reads the answer and fills in a fixed JSON form (forced
+1. **Reader** (`claude-haiku-5-5`; this model doesn't accept a temperature setting) reads the answer and fills in a fixed JSON form (forced
    tool call): brands as written, stance (recommended / warned_against / mentioned), and top pick, or
    "none" if there's no clear winner.
 2. **Checker** (plain Python, tested): drops any brand that isn't actually in the text, maps names through

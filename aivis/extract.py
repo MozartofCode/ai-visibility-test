@@ -135,7 +135,7 @@ def llm_reader(text: str, cfg: dict) -> tuple[dict, int, int]:
     from anthropic import Anthropic
     client = Anthropic(max_retries=2)
     msg = client.messages.create(
-        model=cfg["extractor"]["model"], max_tokens=1000, temperature=0,
+        model=cfg["extractor"]["model"], max_tokens=1000,
         tools=[TOOL], tool_choice={"type": "tool", "name": "record_brands"},
         messages=[{"role": "user", "content": PROMPT.format(category=cfg["category"], answer=text)}],
     )
