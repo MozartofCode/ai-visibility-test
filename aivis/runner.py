@@ -34,6 +34,12 @@ def is_retryable(e: Exception) -> bool:
     return type(e).__name__ in RETRYABLE_NAMES or status == 429 or (status or 0) >= 500
 
 
+def is_account_error(e: Exception) -> bool:
+    """No credit / bad key / no access: every later call to this provider would fail too."""
+    status = getattr(e, "status_code", None)
+    return status in (401, 402, 403) or "credit balance" in str(e).lower()
+
+
 def total_spent(mock: bool) -> float:
     d = data_dir(mock)
     return sum(r.get("cost_usd", 0) for f in ("raw.jsonl", "extractions.jsonl") for r in read_jsonl(d / f))
@@ -51,10 +57,13 @@ def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
 
     todo = [c for c in calls if c["call_id"] not in done]
     print(f"{len(calls) - len(todo)} already done, {len(todo)} to run. Spent so far: ${spent:.4f}")
-    stats = {"ok": 0, "error": 0, "stopped_for_budget": False}
+    stats = {"ok": 0, "error": 0, "stopped_for_budget": False, "skipped_providers": []}
+    blocked: set[str] = set()  # providers with an account problem: skip, don't hammer them
 
     for n, c in enumerate(todo, 1):
         m = c["model_cfg"]
+        if m["provider"] in blocked:
+            continue
         price_model = "mock" if mock else m["model"]
         # Budget guard: biggest cost seen so far for this model x1.5, or a pessimistic guess.
         est = observed[m["model"]] * 1.5 if m["model"] in observed else pricing.worst_case_guess(
@@ -74,6 +83,10 @@ def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
                 break
             except Exception as e:  # noqa: BLE001 — we record every failure
                 error = f"{type(e).__name__}: {str(e)[:500]}"
+                if is_account_error(e):
+                    blocked.add(m["provider"])
+                    stats["skipped_providers"].append(m["provider"])
+                    print(f"ACCOUNT ERROR for {m['provider']} — skipping its remaining calls. Fix billing/key and re-run.")
                 if not is_retryable(e) or attempts > cfg["max_retries"]:
                     break
                 time.sleep(2 ** attempts)  # 2s, 4s, 8s ...

@@ -1,4 +1,4 @@
-from aivis.runner import is_retryable, plan_calls
+from aivis.runner import is_account_error, is_retryable, plan_calls
 
 CFG = {"questions": ["q1", "q2"], "repeats": 3, "seed": 1,
        "active_models": [{"provider": "openai", "model": "m1"}, {"provider": "anthropic", "model": "m2"}]}
@@ -16,3 +16,9 @@ def test_retryable():
     class RateLimitError(Exception): pass
     class E(Exception): status_code = 401
     assert is_retryable(RateLimitError()) and not is_retryable(E())
+
+
+def test_account_error():
+    class E(Exception): status_code = 400
+    assert is_account_error(E("Your credit balance is too low"))
+    assert not is_account_error(E("bad request"))

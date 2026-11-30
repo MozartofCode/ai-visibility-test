@@ -8,7 +8,7 @@ location:
   label: United States
 
 repeats: 10                 # runs per question per model
-max_spend_usd: 5.00         # hard stop: the runner never starts a call that could exceed this
+max_spend_usd: 8.00         # hard stop: the runner never starts a call that could exceed this
 max_retries: 3              # for temporary failures (rate limits, timeouts, 5xx)
 max_output_tokens: 4000
 seed: 42                    # makes the shuffled run order reproducible
