@@ -11,6 +11,7 @@ from pathlib import Path
 
 from aivis import metrics
 from aivis.extract import renormalize
+from aivis.runner import total_spent
 from aivis.store import data_dir, latest_by_call, read_jsonl
 
 
@@ -43,7 +44,7 @@ def build_report(cfg: dict, mock: bool) -> Path:
                                               "location_applied"]}
                        | {"brands": e.get("brands", []), "top_pick": e.get("top_pick", "—"),
                           "unverified": e.get("unverified", [])})
-    spent = sum(r.get("cost_usd", 0) for r in raw.values()) + sum(e.get("cost_usd", 0) for e in ext.values())
+    spent = total_spent(mock)  # every call ever made for this study, incl. superseded extraction rounds
     data = {
         "meta": {"study": cfg["study_name"], "category": cfg["category"], "focus": cfg["focus_brand"],
                  "location": cfg["location"]["label"], "mock": mock, "models": models,
