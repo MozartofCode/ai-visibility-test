@@ -1,0 +1,131 @@
+2 already done, 98 to run. Spent so far: $0.0988
+[1/98] openai:gpt-6.2-sol|q5|r3: ok ($0.0303)
+[2/98] openai:gpt-6.2-sol|q5|r2: ok ($0.0296)
+[3/98] anthropic:claude-sonnet-5-5|q5|r2: ok ($0.0484)
+[4/98] openai:gpt-6.2-sol|q1|r10: ok ($0.0493)
+[5/98] anthropic:claude-sonnet-5-5|q2|r6: ok ($0.0490)
+[6/98] openai:gpt-6.2-sol|q1|r2: ok ($0.0298)
+[7/98] anthropic:claude-sonnet-5-5|q3|r1: ok ($0.0490)
+[8/98] openai:gpt-6.2-sol|q2|r6: ok ($0.0487)
+[9/98] anthropic:claude-sonnet-5-5|q3|r9: ok ($0.0504)
+[10/98] anthropic:claude-sonnet-5-5|q3|r4: ok ($0.0500)
+[11/98] openai:gpt-6.2-sol|q2|r1: ok ($0.0298)
+[12/98] anthropic:claude-sonnet-5-5|q1|r6: ok ($0.0497)
+[13/98] anthropic:claude-sonnet-5-5|q1|r7: ok ($0.0493)
+[14/98] anthropic:claude-sonnet-5-5|q3|r3: ok ($0.0504)
+[15/98] openai:gpt-6.2-sol|q5|r6: ok ($0.0530)
+[16/98] openai:gpt-6.2-sol|q5|r9: ok ($0.0296)
+[17/98] anthropic:claude-sonnet-5-5|q5|r3: ok ($0.0482)
+[18/98] anthropic:claude-sonnet-5-5|q3|r7: ok ($0.0490)
+[19/98] openai:gpt-6.2-sol|q4|r8: ok ($0.0531)
+[20/98] openai:gpt-6.2-sol|q4|r1: ok ($0.0342)
+[21/98] openai:gpt-6.2-sol|q3|r2: ok ($0.0485)
+[22/98] openai:gpt-6.2-sol|q4|r3: ok ($0.0383)
+[23/98] anthropic:claude-sonnet-5-5|q5|r7: ok ($0.0480)
+[24/98] anthropic:claude-sonnet-5-5|q4|r1: ok ($0.0468)
+[25/98] openai:gpt-6.2-sol|q5|r10: ok ($0.0531)
+[26/98] anthropic:claude-sonnet-5-5|q4|r4: ok ($0.0466)
+[27/98] openai:gpt-6.2-sol|q3|r7: ok ($0.0301)
+[28/98] anthropic:claude-sonnet-5-5|q4|r8: ok ($0.0468)
+[29/98] openai:gpt-6.2-sol|q4|r4: ok ($0.0533)
+[30/98] openai:gpt-6.2-sol|q1|r9: ok ($0.0300)
+[31/98] openai:gpt-6.2-sol|q5|r8: ok ($0.0487)
+[32/98] anthropic:claude-sonnet-5-5|q1|r10: ok ($0.0490)
+[33/98] anthropic:claude-sonnet-5-5|q2|r4: ok ($0.0489)
+[34/98] anthropic:claude-sonnet-5-5|q3|r5: ok ($0.0495)
+[35/98] openai:gpt-6.2-sol|q5|r5: ok ($0.0488)
+[36/98] anthropic:claude-sonnet-5-5|q5|r9: ok ($0.0485)
+[37/98] anthropic:claude-sonnet-5-5|q1|r3: ok ($0.0487)
+[38/98] anthropic:claude-sonnet-5-5|q4|r6: ok ($0.0482)
+[39/98] openai:gpt-6.2-sol|q2|r3: ok ($0.0299)
+[40/98] openai:gpt-6.2-sol|q4|r7: ok ($0.0337)
+[41/98] openai:gpt-6.2-sol|q3|r4: ok ($0.0485)
+[42/98] openai:gpt-6.2-sol|q4|r10: ok ($0.0486)
+[43/98] openai:gpt-6.2-sol|q5|r1: ok ($0.0531)
+[44/98] openai:gpt-6.2-sol|q2|r9: ok ($0.0299)
+[45/98] anthropic:claude-sonnet-5-5|q2|r7: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBgDhAz6yVzUAGgxEiD'}
+[46/98] anthropic:claude-sonnet-5-5|q2|r2: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBgEQabaD77GTs72fsL'}
+[47/98] anthropic:claude-sonnet-5-5|q2|r1: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBgF4X4pEAmnsiwSFLd'}
+[48/98] openai:gpt-6.2-sol|q1|r8: ok ($0.0305)
+[49/98] openai:gpt-6.2-sol|q4|r5: ok ($0.0477)
+[50/98] anthropic:claude-sonnet-5-5|q5|r10: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBhQkiUHLCqjMXPfQ2D'}
+[51/98] openai:gpt-6.2-sol|q5|r7: ok ($0.0295)
+[52/98] openai:gpt-6.2-sol|q1|r3: ok ($0.0299)
+[53/98] anthropic:claude-sonnet-5-5|q1|r2: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBiJtWaR3Ws7PhGPUah'}
+[54/98] openai:gpt-6.2-sol|q2|r7: ok ($0.0296)
+[55/98] openai:gpt-6.2-sol|q4|r9: ok ($0.0525)
+[56/98] anthropic:claude-sonnet-5-5|q1|r9: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBjU3Te7VyEUjdEuQ89'}
+[57/98] anthropic:claude-sonnet-5-5|q2|r9: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBjUWVJKetBPvGpBBPB'}
+[58/98] openai:gpt-6.2-sol|q3|r3: ok ($0.0483)
+[59/98] anthropic:claude-sonnet-5-5|q2|r3: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBk5pGAkUWDwq7YsfJ2'}
+[60/98] openai:gpt-6.2-sol|q3|r5: ok ($0.0302)
+[61/98] openai:gpt-6.2-sol|q1|r6: ok ($0.0344)
+[62/98] openai:gpt-6.2-sol|q1|r7: ok ($0.0302)
+[63/98] anthropic:claude-sonnet-5-5|q2|r8: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBmcifNgxbTpeLHb9pS'}
+[64/98] anthropic:claude-sonnet-5-5|q4|r3: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBmdEesQBuw5zRAFurP'}
+[65/98] openai:gpt-6.2-sol|q2|r10: ok ($0.0299)
+[66/98] anthropic:claude-sonnet-5-5|q3|r10: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBn81Y9vR9VXdsqMzZd'}
+[67/98] openai:gpt-6.2-sol|q5|r4: ok ($0.0299)
+[68/98] anthropic:claude-sonnet-5-5|q5|r1: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBneETot3n833JwJYeJ'}
+[69/98] openai:gpt-6.2-sol|q3|r1: ok ($0.0300)
+[70/98] anthropic:claude-sonnet-5-5|q5|r6: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBoAKTxRpJyRQqXGoWF'}
+[71/98] anthropic:claude-sonnet-5-5|q1|r8: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBoAqy5NUKGsgS1GDHJ'}
+[72/98] anthropic:claude-sonnet-5-5|q5|r4: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBoBLEyV31syk3fmNuM'}
+[73/98] anthropic:claude-sonnet-5-5|q1|r4: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBoBygDU4qiHsPMjSYZ'}
+[74/98] anthropic:claude-sonnet-5-5|q4|r10: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBoCaPsCqaddLNRL8v7'}
+[75/98] openai:gpt-6.2-sol|q3|r6: ok ($0.0482)
+[76/98] anthropic:claude-sonnet-5-5|q3|r2: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBomcFFTWqfBoMt7RSZ'}
+[77/98] anthropic:claude-sonnet-5-5|q4|r5: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBonAVPrL1QBATQtmeu'}
+[78/98] anthropic:claude-sonnet-5-5|q3|r8: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBonjiAK3TLszVFdKTR'}
+[79/98] anthropic:claude-sonnet-5-5|q2|r5: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBooLBQ2hTgRgAt6XdE'}
+[80/98] openai:gpt-6.2-sol|q3|r10: ok ($0.0298)
+[81/98] openai:gpt-6.2-sol|q3|r8: ok ($0.0298)
+[82/98] anthropic:claude-sonnet-5-5|q4|r9: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBpkGA8JERk7oZnSheC'}
+[83/98] anthropic:claude-sonnet-5-5|q5|r8: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBpkgy2NBnzGpz21yAw'}
+[84/98] openai:gpt-6.2-sol|q1|r5: ok ($0.0299)
+[85/98] anthropic:claude-sonnet-5-5|q1|r5: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBqJi3w6tm4DoCPxcEo'}
+[86/98] anthropic:claude-sonnet-5-5|q3|r6: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBqKBpoNo98gohzjZWh'}
+[87/98] openai:gpt-6.2-sol|q2|r2: ok ($0.0298)
+[88/98] anthropic:claude-sonnet-5-5|q2|r10: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBqo7azkGduz7DM57XE'}
+[89/98] anthropic:claude-sonnet-5-5|q4|r7: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBqoYPjC7vKsn3FAhLe'}
+[90/98] openai:gpt-6.2-sol|q2|r4: ok ($0.0486)
+[91/98] openai:gpt-6.2-sol|q2|r8: ok ($0.0298)
+[92/98] openai:gpt-6.2-sol|q3|r9: ok ($0.0299)
+[93/98] openai:gpt-6.2-sol|q4|r2: ok ($0.0520)
+[94/98] openai:gpt-6.2-sol|q4|r6: ok ($0.0495)
+[95/98] anthropic:claude-sonnet-5-5|q5|r5: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBttoyb4Jh2w1FyYhpP'}
+[96/98] openai:gpt-6.2-sol|q1|r4: ok ($0.0301)
+[97/98] openai:gpt-6.2-sol|q2|r5: ok ($0.0296)
+[98/98] anthropic:claude-sonnet-5-5|q4|r2: error — BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChYBujUvzrCxiPF2cLg9T'}
+{'ok': 69, 'error': 29, 'stopped_for_budget': False, 'spent': 2.9449880000000004}
+71 already done, 29 to run. Spent so far: $2.9450
+[1/29] anthropic:claude-sonnet-5-5|q2|r7: ok ($0.0482)
+[2/29] anthropic:claude-sonnet-5-5|q2|r2: ok ($0.0466)
+[3/29] anthropic:claude-sonnet-5-5|q2|r1: ok ($0.0502)
+[4/29] anthropic:claude-sonnet-5-5|q5|r10: ok ($0.0501)
+[5/29] anthropic:claude-sonnet-5-5|q1|r2: ok ($0.0490)
+[6/29] anthropic:claude-sonnet-5-5|q1|r9: ok ($0.0488)
+[7/29] anthropic:claude-sonnet-5-5|q2|r9: ok ($0.0488)
+[8/29] anthropic:claude-sonnet-5-5|q2|r3: ok ($0.0485)
+[9/29] anthropic:claude-sonnet-5-5|q2|r8: ok ($0.0487)
+[10/29] anthropic:claude-sonnet-5-5|q4|r3: ok ($0.0465)
+[11/29] anthropic:claude-sonnet-5-5|q3|r10: ok ($0.0507)
+[12/29] anthropic:claude-sonnet-5-5|q5|r1: ok ($0.0484)
+[13/29] anthropic:claude-sonnet-5-5|q5|r6: ok ($0.0498)
+[14/29] anthropic:claude-sonnet-5-5|q1|r8: ok ($0.0493)
+[15/29] anthropic:claude-sonnet-5-5|q5|r4: ok ($0.0495)
+[16/29] anthropic:claude-sonnet-5-5|q1|r4: ok ($0.0498)
+[17/29] anthropic:claude-sonnet-5-5|q4|r10: ok ($0.0489)
+[18/29] anthropic:claude-sonnet-5-5|q3|r2: ok ($0.0509)
+[19/29] anthropic:claude-sonnet-5-5|q4|r5: ok ($0.0484)
+[20/29] anthropic:claude-sonnet-5-5|q3|r8: ok ($0.0503)
+[21/29] anthropic:claude-sonnet-5-5|q2|r5: ok ($0.0489)
+[22/29] anthropic:claude-sonnet-5-5|q4|r9: ok ($0.0490)
+[23/29] anthropic:claude-sonnet-5-5|q5|r8: ok ($0.0491)
+[24/29] anthropic:claude-sonnet-5-5|q1|r5: ok ($0.0484)
+[25/29] anthropic:claude-sonnet-5-5|q3|r6: ok ($0.0504)
+[26/29] anthropic:claude-sonnet-5-5|q2|r10: ok ($0.0483)
+[27/29] anthropic:claude-sonnet-5-5|q4|r7: ok ($0.0495)
+[28/29] anthropic:claude-sonnet-5-5|q5|r5: ok ($0.0477)
+[29/29] anthropic:claude-sonnet-5-5|q4|r2: ok ($0.0490)
+{'ok': 29, 'error': 0, 'stopped_for_budget': False, 'skipped_providers': [], 'spent': 4.36683}

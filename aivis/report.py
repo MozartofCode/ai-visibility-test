@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from aivis import metrics
+from aivis.extract import renormalize
 from aivis.store import data_dir, latest_by_call, read_jsonl
 
 
@@ -27,7 +28,7 @@ def _views(rows: list[dict], models: list[str], n_q: int) -> dict:
 def build_report(cfg: dict, mock: bool) -> Path:
     d = data_dir(mock)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
-    ext = latest_by_call(read_jsonl(d / "extractions.jsonl"))
+    ext = renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw)
     rows, excluded = metrics.build_rows(raw, ext)
     models = [m["model"] for m in cfg["active_models"]]
     review = json.loads((d / "review_score.json").read_text()) if (d / "review_score.json").exists() else None

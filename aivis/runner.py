@@ -42,7 +42,9 @@ def is_account_error(e: Exception) -> bool:
 
 def total_spent(mock: bool) -> float:
     d = data_dir(mock)
-    return sum(r.get("cost_usd", 0) for f in ("raw.jsonl", "extractions.jsonl") for r in read_jsonl(d / f))
+    # Every file ever written for this study counts, including superseded extraction rounds.
+    files = [d / "raw.jsonl"] + sorted(d.glob("extractions*.jsonl"))
+    return sum(r.get("cost_usd", 0) for f in files for r in read_jsonl(f))
 
 
 def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:

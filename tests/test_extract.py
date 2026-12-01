@@ -1,4 +1,4 @@
-from aivis.extract import canonicalize, find_in_text, mock_reader, verify_and_normalize
+from aivis.extract import NOT_BRAND, canonicalize, find_in_text, mock_reader, verify_and_normalize
 
 ALIASES = {"red bull": "Red Bull", "red bull sugarfree": "Red Bull", "celsius": "Celsius",
            "c4": "C4", "c4 energy": "C4"}
@@ -57,3 +57,13 @@ def test_mock_reader():
     r = mock_reader("[MOCK DATA] My top pick is Voltra. ZapCan is fine. Avoid Kinetik if sensitive.")
     assert r["top_pick"] == "Voltra"
     assert {"name": "Kinetik", "stance": "warned_against"} in r["brands"]
+
+
+def test_not_brands_are_excluded_and_listed():
+    aliases = {**ALIASES, "garage gym reviews": NOT_BRAND}
+    text = "Garage Gym Reviews says Celsius is best."
+    out = verify_and_normalize({"brands": [{"name": "Garage Gym Reviews", "stance": "recommended"},
+                                           {"name": "Celsius", "stance": "recommended"}],
+                                "top_pick": "Garage Gym Reviews"}, text, aliases)
+    assert [b["brand"] for b in out["brands"]] == ["Celsius"]
+    assert out["excluded"] == ["Garage Gym Reviews"] and out["top_pick"] == "none"

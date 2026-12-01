@@ -20,11 +20,13 @@ from aivis import pricing
 from aivis.store import append_jsonl, data_dir, latest_by_call, read_jsonl
 
 STANCES = ["recommended", "warned_against", "mentioned"]
+NOT_BRAND = "__not_a_brand__"
 
 PROMPT = """You are labeling an AI assistant's answer to a shopping question about {category}.
 
 List every {category} BRAND named in the answer, in the order they first appear.
 Write each name exactly as it appears in the answer text (copy it, do not correct it).
+Only product brands. Do NOT list websites, review sites, publications, or retailers.
 For each brand choose a stance:
 - recommended: presented as a good option to buy
 - warned_against: presented negatively (avoid, too much sugar, not recommended)
@@ -60,7 +62,7 @@ TOOL = {
 def load_aliases(path: str = "aliases.yaml") -> dict[str, str]:
     """Returns {lowercase variant: canonical}. Each canonical maps to itself too."""
     raw = yaml.safe_load(Path(path).read_text()) or {}
-    table = {}
+    table = {n.lower(): NOT_BRAND for n in raw.pop("_not_brands", None) or []}
     for canonical, variants in raw.items():
         for v in [canonical] + list(variants or []):
             table[v.lower()] = canonical
@@ -89,13 +91,16 @@ def find_in_text(name: str, text: str) -> int:
 
 def verify_and_normalize(proposal: dict, text: str, aliases: dict[str, str]) -> dict:
     """Check the reader's proposal against the actual answer text."""
-    kept, unverified = {}, []
+    kept, unverified, excluded = {}, [], []
     for b in proposal.get("brands", []):
         pos = find_in_text(b["name"], text)
         if pos < 0:
             unverified.append(b["name"])  # reader claimed a brand that isn't in the text: drop it
             continue
         canon = canonicalize(b["name"], aliases)
+        if canon == NOT_BRAND:
+            excluded.append(b["name"])  # listed in aliases.yaml under _not_brands
+            continue
         stance = b["stance"] if b["stance"] in STANCES else "mentioned"
         if canon not in kept:
             kept[canon] = {"brand": canon, "as_written": b["name"], "stance": stance, "pos": pos}
@@ -116,7 +121,22 @@ def verify_and_normalize(proposal: dict, text: str, aliases: dict[str, str]) -> 
         top_note, top = f"top pick '{top}' not found in text", "none"
     else:
         top = canonicalize(top, aliases)
-    return {"brands": brands, "top_pick": top, "unverified": unverified, "top_pick_note": top_note}
+        if top == NOT_BRAND:
+            top_note, top = "top pick is on the _not_brands list", "none"
+    return {"brands": brands, "top_pick": top, "unverified": unverified, "excluded": excluded,
+            "top_pick_note": top_note}
+
+
+def renormalize(ext_latest: dict, raw_latest: dict) -> dict:
+    """Re-apply the CURRENT aliases.yaml to saved extractions. Free (no API calls), so you can
+    fix aliases any time and rebuild the report without re-extracting."""
+    aliases = load_aliases()
+    out = {}
+    for cid, e in ext_latest.items():
+        if e["status"] == "ok" and cid in raw_latest:
+            e = {**e, **verify_and_normalize(e["proposal"], raw_latest[cid]["answer_text"], aliases)}
+        out[cid] = e
+    return out
 
 
 # ---------- readers ----------
@@ -182,7 +202,8 @@ REVIEW_COLS = ["call_id", "model", "question", "answer_text", "extracted_brands"
 def export_sample(cfg: dict, mock: bool, n: int = 30) -> Path:
     d = data_dir(mock)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
-    ext = [e for e in latest_by_call(read_jsonl(d / "extractions.jsonl")).values() if e["status"] == "ok"]
+    ext = [e for e in renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw).values()
+           if e["status"] == "ok"]
     sample = random.Random(cfg["seed"]).sample(ext, min(n, len(ext)))
     out = d / "review_sample.csv"
     with out.open("w", newline="") as f:

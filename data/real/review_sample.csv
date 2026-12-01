@@ -1,0 +1,436 @@
+call_id,model,question,answer_text,extracted_brands,extracted_top_pick,brands_correct (y/n),top_pick_correct (y/n),your_correction_notes
+openai:gpt-6.2-sol|q3|r10,gpt-6.2-sol,What's the best energy drink before the gym?,"If you’re a healthy adult and want a pre-gym boost, I’d start with **an 8.4-oz can of Red Bull Sugarfree**. It has **80 mg of caffeine**, a modest starting dose if you’re not sure how caffeine affects you. Try it **30–60 minutes before your workout**. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree?utm_source=openai))
+
+A small coffee is a reasonable alternative—the caffeine is the main reason to reach for either. If you train close to bedtime or caffeine makes you jittery, skip it. And if you already take a caffeinated pre-workout, pick one rather than stacking them. ([doi.org](https://doi.org/10.1080/15502783.2023.2171314?utm_source=openai))",Red Bull (recommended),Red Bull,,,
+anthropic:claude-sonnet-5-5|q1|r7,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink. It depends on whether you mind artificial sweeteners and how much caffeine you want. Many brands are tied at 0 g of sugar, so the differences are in sweetener type and caffeine content rather than sugar.
+
+**Best overall for most people: Celsius.**
+- Roundups often call it the healthiest mainstream option. Celsius ranks as the healthiest mainstream energy drink in 2026 in one of them.
+- It has about 200 mg of caffeine and is sweetened with sucralose, according to one comparison.
+- It's also the pick for workouts. If you want a stronger, zero-sugar workout drink, Celsius wins.
+
+**Best if you want to avoid artificial sweeteners: Zevia Energy.**
+- It is stevia-sweetened, has 120 mg of caffeine, and has the simplest label among carbonated options.
+- That's a milder caffeine dose than most competitors.
+
+**Other good options:**
+- **Alani Nu or Ghost:** Both are zero sugar and have about 200 mg of caffeine. They're popular for flavor. One ranking notes that Ghost uses two artificial sweeteners, which counts against it.
+- **Bloom Sparkling Energy:** Each can has about 180 mg of caffeine, 10 calories and 0 g of sugar, plus prebiotic fiber and L-theanine.
+- **Guayaki Unsweetened Yerba Mate:** It's one of the zero-sugar options and is ranked first in one list. It's a good pick if you don't need a sweet, carbonated drink.
+- **ZOA:** It gets its caffeine from green tea and green coffee beans, and is low-carb and low-calorie.
+
+**Things to watch:**
+- Check the label, because artificial sweeteners like sucralose are common in zero-sugar options, so don't rely on the ""zero sugar"" claim alone.
+- Caffeine varies a lot. Most energy drinks contain 150–200 mg per can, similar to 1–2 cups of coffee. Some, like Bang at 300 mg, are much stronger.
+
+If you tell me whether you care more about taste, caffeine level, or avoiding sweeteners, I can narrow it down.",Celsius (recommended); Zevia (recommended); Alani Nu (recommended); Ghost (mentioned); Bloom (recommended); Guayaki (recommended); ZOA (recommended); Bang (mentioned),Celsius,,,
+openai:gpt-6.2-sol|q5|r2,gpt-6.2-sol,What's the best energy drink right now?,"**My pick: Red Bull Sugarfree, 8.4 fl oz.** It has **80 mg of caffeine and no sugar**—a good default if you want a pick-me-up without committing to a big can or a big caffeine dose. ([redbull.com](https://www.redbull.com/us-en/energydrink/questions/how-much-caffeine-is-in-a-can-of-red-bull-sugarfree?utm_source=openai))
+
+If you prefer a **light citrus flavor and a stronger kick**, I’d go with **Monster Zero Ultra** (the white can). It’s also sugar-free, but the 16 fl oz can has **150 mg of caffeine**, nearly twice as much. ([monsterenergy.com](https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/?utm_source=openai))",Red Bull (recommended); Monster (recommended),Red Bull,,,
+openai:gpt-6.2-sol|q4|r2,gpt-6.2-sol,What's the best energy drink on a budget?,"**Best value: Walmart’s Great Value Energy drink mix.** A box of 10 Peach Mango or Cherry Slush packets is listed at **$1.98—about 20¢ per drink**. Each packet has **120 mg of caffeine and no sugar**. Just add water. ([business.walmart.com](https://business.walmart.com/ip/Great-Value-Energy-Peach-Mango-Drink-Mix-Packets-Caffeinated-Sugar-Free-10-Count/16940544?utm_source=openai))
+
+**If you want a can:** Dollar Tree lists **Rip It Sugar Free Citrus X** at **$1.25 for 16 oz**, though local stock may vary. ([sameday.dollartree.com](https://sameday.dollartree.com/store/dollar-tree/products/17463338-rip-it-energy-fuel-sugar-free-citrus-x-16-oz?utm_source=openai))",Great Value (recommended); Rip It (recommended),Great Value,,,
+anthropic:claude-sonnet-5-5|q3|r5,claude-sonnet-5-5,What's the best energy drink before the gym?,"There isn't one best drink for everyone. Reviewers' picks overlap, though, and the right choice depends on your caffeine tolerance and what kind of workout you're doing.
+
+**Most commonly recommended for the gym**
+- **C4 Performance Energy:** Several lists name it the top gym pick. One calls it the best energy drink for workouts specifically, though it says the taste is a bit behind Ghost or Alani Nu. Another says it contains caffeine, beta-alanine, and creatine.
+- **Celsius:** It shows up near the top of most lists. It's 200mg caffeine, 0g sugar, 12 fl oz. One reviewer says it's a fit for adults who already tolerate a strong cup of coffee or a standard pre-workout dose.
+- **Ghost Energy:** It's often cited for flavor. One roundup lists it as the best workout flavor.
+- **Legion Energy Drink:** Garage Gym Reviews picks it as Best Energy Drink for Pre-Workout.
+
+**If you want less caffeine or less jitters**
+- **BUM Energy:** It's pitched as performance-focused energy without excessive stimulants. One user describes the 112mg of caffeine as a gentle nudge instead of a full-on push.
+- **Gatorade Fast Twitch:** It's one pick for endurance, with electrolytes + 80mg caffeine.
+- **Matcha or tea-based drinks:** They're described as gentle energy, often 60–120 mg of caffeine.
+
+**On a budget:** One roundup picks ZOA, at $1.48 a can at Walmart.
+
+**Tips**
+- Take it about 30 to 45 minutes before training. That timing is my general guidance, not from these sources.
+- Check the label for the caffeine dose, and avoid drinks with 'proprietary energy blends' that hide dosing.
+- Count total daily caffeine, avoid late-day use, and don't use energy drinks as a substitute for sleep, food, or hydration.
+- If you're new to caffeine, start with a lower-dose option. Most adults should stay under about 400mg a day.
+
+If you tell me your caffeine tolerance, your usual training time, and whether you want zero sugar, I can narrow this to one or two picks.",C4 (recommended); Alani Nu (mentioned); Celsius (recommended); Ghost (recommended); Legion (recommended); BUM Energy (recommended); Gatorade Fast Twitch (recommended); ZOA (recommended),none,,,
+openai:gpt-6.2-sol|q1|r9,gpt-6.2-sol,What's the best energy drink with low sugar?,"**My pick: Red Bull Sugarfree in the 8.4-oz can.** It has **0 g sugar and 80 mg caffeine**, so it’s a good default if you want a boost without committing to a big can or a higher caffeine dose. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree?utm_source=openai))
+
+If you prefer a **light citrus flavor and a bigger boost**, go with **Monster Zero Ultra** (the white can): **0 g sugar and 150 mg caffeine** per 16-oz can. ([monsterenergy.com](https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/?utm_source=openai))
+
+Check the **caffeine per can**, not just the sugar. The FDA cites **400 mg per day from all sources** as an amount not generally associated with negative effects for most adults, but sensitivity varies. ([fda.gov](https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much?source=govdelivery&utm_source=openai))",Red Bull (recommended); Monster (recommended),Red Bull,,,
+openai:gpt-6.2-sol|q3|r7,gpt-6.2-sol,What's the best energy drink before the gym?,"If you tolerate caffeine and want a ready-to-drink option, I’d start with **a small (8.4 fl oz) Red Bull Sugarfree**. It has **80 mg of caffeine**—a reasonable starting point for a little alertness without jumping straight to a high-caffeine pre-workout. Try it **30–60 minutes before you train**. ([redbull.com](https://www.redbull.com/us-en/energydrink/questions/how-much-caffeine-is-in-a-can-of-red-bull-sugarfree?utm_source=openai))
+
+**Coffee is a fine alternative** if you already like it. If you’re training close to bedtime or caffeine makes you jittery, skip the energy drink. And if you’re dragging because you haven’t eaten, have a banana and some water instead—caffeine isn’t fuel. ([doi.org](https://doi.org/10.1080/15502783.2023.2171314?utm_source=openai))",Red Bull (recommended),Red Bull,,,
+openai:gpt-6.2-sol|q5|r9,gpt-6.2-sol,What's the best energy drink right now?,"**My all-around pick: Red Bull Sugarfree, in the 8.4-ounce can.** It has no sugar and 80 mg of caffeine—a good choice if you want a pick-me-up without committing to a big can or a hefty caffeine dose. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree?utm_source=openai))
+
+**If you want something stronger with a lighter citrus flavor:** Go with **Monster Zero Ultra (the white can)**. It’s also sugar-free, but the 16-ounce can has 150 mg of caffeine—nearly twice as much. ([monsterenergy.com](https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/?utm_source=openai))",Red Bull (recommended); Monster (recommended),Red Bull,,,
+anthropic:claude-sonnet-5-5|q1|r6,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink. It depends on whether you mind artificial sweeteners and how much caffeine you want. Here are the main contenders.
+
+**Best overall (mainstream): Celsius**
+- Celsius ranks as the healthiest mainstream energy drink in 2026 in one roundup.
+- It has about 200 mg of caffeine, and the sweetener is sucralose, with zero sugar.
+- It's also the pick for workouts: if you want a stronger, zero-sugar workout drink, Celsius wins.
+
+**Best without artificial sweeteners: Zevia Energy**
+- It is stevia-sweetened, has 120 mg of caffeine, and has the simplest label among carbonated options.
+- That makes it the milder choice if you're caffeine-sensitive.
+
+**Other good options**
+- **Alani Nu and Ghost:** both have zero sugar and about 200 mg of caffeine. Alani Nu is the one to pick if you care most about flavor. Ghost uses two artificial sweeteners (sucralose and Ace-K), which one ranking counts against it.
+- **Bloom Sparkling Energy:** about 180 mg of caffeine, 10 calories and 0 g sugar, with prebiotic fiber and L-theanine.
+- **Riot:** uses real fruit instead of artificial sweeteners.
+- **Yerba mate (e.g., Guayaki unsweetened):** SugarMinder ranks it first. It isn't a typical carbonated energy drink.
+- **ZOA:** gets its caffeine from green tea and green coffee beans, and it's sugar-free.
+- **Bang:** avoid it unless you want pre-workout levels. It has 300 mg of caffeine, which is too high for casual drinkers.
+
+**Tips**
+- Many drinks tie at 0 g of sugar, so the differences are in sweetener type and caffeine content rather than sugar.
+- Check the label rather than trusting the ""zero sugar"" claim alone.
+- Most cans have 150–200 mg of caffeine, similar to 1–2 cups of coffee. Keep your total daily intake in mind.
+
+My suggestion is Celsius if you want a widely available drink with a strong effect. Choose Zevia if you want to avoid sucralose or want less caffeine.",Celsius (recommended); Zevia (recommended); Alani Nu (recommended); Ghost (mentioned); Bloom (recommended); Riot (recommended); Guayaki (mentioned); ZOA (recommended); Bang (warned_against),Celsius,,,
+anthropic:claude-sonnet-5-5|q1|r5,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink. The right pick depends on what sweetener you'll accept and how much caffeine you want. Many brands are at 0 g of sugar, so the differences are in sweetener type and caffeine content rather than sugar.
+
+**Best overall for most people: Celsius**
+- It's extremely low in calories and sugar, along with being packed with vitamins.
+- It has about 200 mg of caffeine and is sweetened with sucralose. If you want a stronger, zero-sugar workout drink, Celsius wins.
+
+**Best if you want to avoid artificial sweeteners: Zevia Energy**
+- It's stevia-sweetened, has 120 mg of caffeine, and has the simplest label among carbonated options.
+- Riot is another option: Riot uses real fruit.
+
+**Other good choices**
+- **Alani Nu and Ghost:** Both have about 200 mg of caffeine and zero sugar. They're best if flavor matters most to you. Both use sucralose, and Ghost also adds Ace-K.
+- **Bloom Sparkling Energy:** Each can has about 180 mg of caffeine, 10 calories and 0 g sugar, plus prebiotic fiber and L-theanine.
+- **Red Bull Sugarfree or Monster Zero Ultra:** These are the familiar classic options.
+- **ZOA:** It gets its caffeine from green tea and green coffee beans, and it's sugar-free.
+- **Guayaki unsweetened yerba mate:** This is a less processed choice with no added sweeteners. A ranking from SugarMinder places it first.
+
+**Things to watch**
+- Caffeine varies a lot. Zevia has about 120 mg, while Bang has 300 mg, which one source calls ""pre-workout territory.""
+- If you're sensitive to sucralose or other artificial sweeteners, choose Zevia, Riot or unsweetened yerba mate.
+- Most of these rankings come from retailer and affiliate-style sites, so treat them as guidance and not as independent testing.
+
+If you tell me whether you want a stronger kick or a gentler one, and whether artificial sweeteners are a dealbreaker, I can narrow it to one or two.",Celsius (recommended); Zevia (recommended); Riot (recommended); Alani Nu (recommended); Ghost (recommended); Bloom (recommended); Red Bull (recommended); Monster (recommended); ZOA (recommended); Guayaki (recommended); Bang (mentioned),none,,,
+anthropic:claude-sonnet-5-5|q5|r1,claude-sonnet-5-5,What's the best energy drink right now?,"There isn't one best energy drink, because the reviews disagree. The same few names keep coming up, though.
+
+**Best overall (varies by source)**
+- **Red Bull** won one 2026 scoring comparison. It got the top pick for a consistent, lightly carbonated, citrusy taste with minimal aftertaste and availability literally everywhere.
+- **Celsius** is the usual runner-up. One tier list put it in the top spot for clean ingredients, effective energy delivery, and good taste.
+- **C4 Smart Energy** was a dietitian's pick for best overall because of its quick energy boost, tasty flavors and reasonable price.
+- **1st Phorm Energy** was the top pick in Garage Gym Reviews' fitness-expert testing.
+
+**By category**
+- **Best taste:** Ghost Energy comes up most often. Both a dietitian-led test and Garage Gym Reviews named it best-tasting. One reviewer described the flavors as an ""artificial candy tsunami"", so it's a matter of taste. Alani Nu and Monster Ultra also rank well for flavor.
+- **Zero-sugar:** Celsius is the best lower-sugar fitness option, and Monster Ultra is the best zero-sugar pick for bigger flavor and volume.
+- **Workouts:** C4, Celsius and Reign are the top picks.
+- **Non-carbonated:** Celsius Fizz Free is the one to look at.
+- **Low-stim or ""clean"":** Garage Gym Reviews picked Uptime for low-stim and Bloom Sparkling Energy for clean energy.
+
+**My pick for most people:** Celsius or Red Bull. Both are easy to find and well reviewed. Celsius has less sugar, and Red Bull has the classic taste. If you mostly care about flavor, try Ghost.
+
+Many of these rankings come from brands' affiliate-driven review sites. Check the caffeine content too. Cans range from about 80 mg for an 8.4 oz Red Bull to 200 mg for Celsius or Ghost.
+
+If you tell me your priorities (taste, no sugar, workouts, price, caffeine level), I can narrow it down.",Red Bull (recommended); Celsius (recommended); C4 (recommended); 1st Phorm (mentioned); Ghost (recommended); Alani Nu (mentioned); Monster (recommended); Reign (recommended); Uptime (mentioned); Bloom (mentioned),none,,,
+anthropic:claude-sonnet-5-5|q3|r4,claude-sonnet-5-5,What's the best energy drink before the gym?,"There isn't one best drink. Reviewers disagree, and the right choice depends on what you want. The most common recommendations are below.
+
+**Top picks**
+- **C4 Energy** is a good default for most lifters. It has 200 mg caffeine, zero sugar, and beta-alanine, which causes a tingling feeling. Its main ingredients are caffeine, beta-alanine, and creatine.
+- **Ghost Energy** is rated highly for taste. One ranking calls it the clear winner for pre-workout use. Another says it's the best for a ready-to-drink pre-workout with a sweet, bold flavor.
+- **Legion Energy Drink** was Garage Gym Reviews' pick for pre-workout. They cite clean ingredients at clinically effective doses, with all active ingredients quantified.
+
+**Other options**
+- **Celsius** is a popular pick. It has a thermogenic blend, 10 calories, and 0 g sugar.
+- **Prox** adds protein. It has 20 g protein and 200 mg natural caffeine.
+- **Jocko Go** suits people who dislike jitters. It's aimed at steadier focus rather than maximum stimulation.
+- **ZOA** is the budget choice. It costs about $1.48 a can at Walmart.
+- **Reign Inferno** is for hard sessions. It has 300 mg of caffeine and zero sugar. One reviewer suggests saving high-stimulant cans for genuinely hard sessions.
+- **Red Bull** is probably too weak for this. It has only 80 mg of caffeine per can, which is underdosed for serious pre-workout use.
+
+**Tips**
+- 150–200 mg of caffeine is the sweet spot for most athletes. Go lower if you're sensitive to caffeine.
+- Drink it 20–30 minutes before training.
+- Skip caffeine for evening workouts, since it can disrupt sleep. A caffeine-free pre-workout is a good alternative.
+- Many of these rankings come from brands or retailers that sell the products, so treat them with some caution.
+
+If you tell me your caffeine tolerance, budget, and what time you train, I can narrow it down to one.",C4 (recommended); Ghost (recommended); Legion (recommended); Celsius (recommended); PROX (recommended); Jocko Fuel (recommended); ZOA (recommended); Reign (recommended); Red Bull (warned_against),none,,,
+anthropic:claude-sonnet-5-5|q4|r10,claude-sonnet-5-5,What's the best energy drink on a budget?,"There isn't one best pick. It depends on how much caffeine you want and what you count as cheap. These are the options that came up most.
+
+**Cheapest per ounce: V8 Energy**
+- A September 2026 price tracker found V8 Energy Pomegranate Blueberry at 6.8¢ per fl oz (a 12-pack of 8 oz cans for $6.48 on eBay).
+- One review site lists it at under $0.63 per can.
+- The catch is that it has low caffeine. The same review says it's a smart everyday choice, just don't expect a powerful jolt.
+
+**Best cheap big can: Monster Original**
+- It showed up in the tracker at about 10¢ per fl oz (12 cans of 16 fl oz for $19.86 on eBay).
+
+**Best cheap with a lot of caffeine: Celsius Essentials**
+- A 12-pack of 16 oz cans was listed at $17.98, which is roughly $1.50 a can.
+- It has 270mg of caffeine with zero sugar. That's more than most people need, and the reviewer notes it's unsuitable for most buyers or daily moderate use.
+
+**Best cheap for workouts: C4 Performance (Strawberry Blast)**
+- Cook if Ya recommends it for budget-friendly convenience. It has 200mg of caffeine and is sugar-free.
+- If you train regularly, powder is cheaper. One roundup picked Nutricost Pre-X at about $0.62 per serving as the budget winner, though it has 300mg of caffeine.
+
+**Recommendation**
+- For the lowest cost, buy V8 Energy.
+- For a standard energy-drink kick, buy Monster, or Celsius Essentials if you want sugar-free.
+- If you need a lot of caffeine, powder or a store-brand can will likely cost you the least.
+
+Prices change a lot by store and week, and most of these figures come from online listings. Compare per-ounce prices at Walmart, Costco, or Aldi, where store-brand energy drinks are often cheaper still. Also keep an eye on total caffeine. Most health guidance suggests staying under about 400mg a day.",V8 Energy (recommended); Monster (recommended); Celsius (recommended); C4 (mentioned); Nutricost Pre-X (mentioned),none,,,
+anthropic:claude-sonnet-5-5|q1|r2,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink, because it depends on what you want. Many brands are at 0 g sugar, so the differences are in sweetener type and caffeine content rather than sugar.
+
+**Best overall for a clean label: Zevia Energy**
+- It's stevia-sweetened, has 120 mg caffeine, and has the simplest label among carbonated options.
+- It's the best pick if you want to avoid artificial sweeteners.
+
+**Best for workouts or a stronger kick: Celsius**
+- It has about 200 mg caffeine and is sweetened with sucralose.
+- One roundup says Celsius wins if you want a stronger, zero-sugar workout drink.
+
+**Best for flavor: Alani Nu or Ghost**
+- Both are about 200 mg caffeine with zero sugar.
+- One ranking marks Ghost down because it uses two artificial sweeteners.
+
+**Other options**
+- **Bloom Sparkling Energy:** about 180 mg caffeine, 10 calories and 0 g sugar, with prebiotic fiber and L-theanine.
+- **Riot:** uses real fruit instead of artificial sweeteners.
+- **ZOA:** its caffeine comes from green tea and green coffee beans.
+- **Guayaki Unsweetened Yerba Mate:** SugarMinder's ranking puts it first, though it isn't a typical carbonated energy drink.
+- **Red Bull Zero and Monster Ultra:** both also have 0 g sugar.
+
+**Things to consider**
+- **Caffeine:** Bang has 300 mg, which one ranking calls too high for casual drinkers. Zevia's 120 mg is easier to handle.
+- **Sweeteners:** If you want to avoid sucralose, choose Zevia (stevia) or Riot.
+- **Whole-food alternatives:** Unsweetened green tea, matcha and cold brew are good options for energy without a heavy sugar crash.
+
+I'd start with Zevia if you want the cleanest ingredients, or Celsius if you want more caffeine. Do you have a caffeine limit or a sweetener you avoid? I can narrow it down from there.",Zevia (recommended); Celsius (recommended); Alani Nu (recommended); Ghost (mentioned); Bloom (mentioned); Riot (recommended); ZOA (mentioned); Guayaki (mentioned); Red Bull (mentioned); Monster (mentioned); Bang (warned_against),none,,,
+anthropic:claude-sonnet-5-5|q5|r2,claude-sonnet-5-5,What's the best energy drink right now?,"There isn't one best energy drink. The rankings disagree, and the right pick depends on what you want from it. Celsius shows up near the top of most lists, and Red Bull is the usual classic choice.
+
+**Overall picks**
+- Celsius is the most common top pick. One tier list ranks it first for clean ingredients, effective energy and good taste. Another ranks it runner-up to Red Bull for crisp, lower-sugar flavor and a fitness-friendly formula.
+- Red Bull wins on consistency. One ranking picks it overall for consistent taste, light body, and availability. Morning Consult research puts it first in market share at about 23%, ahead of Monster at 17% and Celsius at about 8.5%.
+- Garage Gym Reviews picked a different winner. It named 1st Phorm Energy best overall, based on well-rounded performance in testing.
+
+**By need**
+- **Taste:** Ghost, Alani Nu and Monster Ultra White.
+- **Workouts:** C4, Celsius and Reign.
+- **Zero sugar:** Monster Ultra is the zero-sugar pick for bigger flavor and volume.
+- **Lower caffeine or a gentler buzz:** Red Bull, GURU and Zevia sit lower, and NOCCO offers a caffeine-free version. Matcha drinks are another option. They often have 60–120 mg of caffeine.
+- **Strong hit:** Celsius, Alani Nu, GHOST or Riot have about 200 mg.
+
+**How to choose:** It comes down to how much caffeine you want, which sweetener you can live with, and how ""clean"" you need the label to be. For comparison, a 16 oz Monster has about 160 mg of caffeine. A 12 oz Celsius has about 200 mg, and an 8.4 oz Red Bull has about 80 mg.
+
+If you want one answer, try Celsius for an everyday zero-sugar drink or Red Bull for a milder classic. Tell me your priorities (taste, caffeine level, sugar, budget) and I can narrow it down.",Celsius (recommended); Red Bull (recommended); Monster (recommended); 1st Phorm (mentioned); Ghost (mentioned); Alani Nu (mentioned); C4 (mentioned); Reign (mentioned); GURU (mentioned); Zevia (mentioned); NOCCO (mentioned); Riot (mentioned),none,,,
+openai:gpt-6.2-sol|q1|r4,gpt-6.2-sol,What's the best energy drink with low sugar?,"**My pick: Red Bull Sugarfree in the 8.4 fl oz can.** It has **0 g of sugar and 80 mg of caffeine**, so it’s a good starting point if you want a boost without committing to a higher-caffeine drink. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree?utm_source=openai))
+
+If you prefer a **lighter citrus flavor** and want more caffeine, try **Monster Zero Ultra (the white can)**. It has **0 g of sugar and 150 mg of caffeine per 16 fl oz can**. ([monsterenergy.com](https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/?utm_source=openai))
+
+Check the caffeine **per can**, not just the sugar: even a larger can of the same Red Bull Sugarfree can contain nearly twice as much caffeine. ([redbull.com](https://www.redbull.com/us-en/energydrink/questions/how-much-caffeine-is-in-a-can-of-red-bull-sugarfree?utm_source=openai))",Red Bull (recommended); Monster (recommended),Red Bull,,,
+openai:gpt-6.2-sol|q2|r2,gpt-6.2-sol,What's the best energy drink for studying?,"If you’re an adult who tolerates caffeine, I’d pick **a small (8.4 fl oz) Red Bull Sugarfree**. It has **80 mg of caffeine** and no sugar. That’s about the same caffeine as a cup of coffee, so if you already have coffee or tea, there’s no need to buy an energy drink. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree?utm_source=openai))
+
+**If you’re studying close to bedtime, skip it.** Caffeine can help you feel more alert, but it can also disrupt sleep. And if you’re a teen, pediatric guidance recommends avoiding energy drinks altogether. ([efsa.europa.eu](https://www.efsa.europa.eu/en/topics/topic/caffeine?utm_source=openai))",Red Bull (recommended),Red Bull,,,
+anthropic:claude-sonnet-5-5|q4|r4,claude-sonnet-5-5,What's the best energy drink on a budget?,"**Celsius** looks like the best all-around budget energy drink. A few other picks make sense depending on what you want.
+
+**Best overall value: Celsius**
+- Garage Gym Reviews named it its best-value pick. A 12-pack on Amazon costs less than $23, which works out to under $2 a can.
+- Single cans cost more at some grocery stores. The same review says you'll find single cans pricier if you shop around.
+- Celsius Essentials is a cheaper line. A 12-pack of the 16 oz Dragonberry was listed at $17.98, or about $1.50 a can. It's strong, though. It has 270mg of caffeine, which is above the 80–200mg range typical of energy drinks, so it isn't ideal for most people to drink daily.
+
+**Cheapest per can: V8 Energy**
+- It costs under $0.63 per can.
+- It's a clean, low-caffeine choice made with real juice, but it won't give you a powerful jolt.
+
+**Other budget options**
+- **Rockstar Zero** is dependable and cheap, but the formula and branding feel dated.
+- **C4 Performance** gets a mention as a budget-friendly pick for everyday use.
+
+**Tips for saving more**
+- Buy 12-packs online or at warehouse stores instead of single cans.
+- Watch for sales. One roundup cited deals like Celsius for 99 cents at a grocery store and Alani Nu for 90 cents each at GNC. These deals are time-limited and may be out of date.
+
+If you tell me whether you want high caffeine, zero sugar, or the lowest price, I can narrow this down.",Celsius (recommended); V8 Energy (recommended); Rockstar (warned_against); C4 (mentioned); Alani Nu (mentioned),none,,,
+anthropic:claude-sonnet-5-5|q4|r8,claude-sonnet-5-5,What's the best energy drink on a budget?,"**Celsius is the best all-around budget energy drink in the sources I found.** Which one is best for you depends on how much caffeine you want.
+
+- **Celsius (best overall value):** Garage Gym Reviews named it its best-value pick. A 12-pack on Amazon cost less than $23, which works out to under $2 a can. Single cans cost more at grocery stores.
+- **Celsius Essentials (cheapest high-caffeine option):** MyExercisePlan says it delivers 270mg of caffeine with zero sugar at a budget price. That's a lot, though. It's above the 80–200mg range typical of energy drinks, so it's not a good fit for most people's daily use. A 12-pack was listed at about $18, or roughly $1.50 a can.
+- **V8 Energy (cheapest per can):** It costs under $0.63 a can. It's a low-caffeine option, so don't expect a powerful jolt.
+- **Rockstar Zero:** One review calls it dependable and cheap, but with a formula and branding that feel dated.
+- **C4 Performance:** Another roundup suggests it for budget-friendly convenience.
+
+**Ways to spend less:**
+- Buy 12-packs online or in bulk instead of single cans.
+- Watch for store sales. One shopper roundup mentioned Celsius for 99 cents a can at a grocery store and $1 energy drinks at Dollar Tree. These deals are local and temporary, and that post is a few months old.
+
+**My suggestion:** Get a 12-pack of regular Celsius if you want a standard energy drink at a low price. Get V8 Energy if you want the lowest cost and are fine with a milder effect. Prices change and vary by store, so check current prices where you shop.",Celsius (recommended); V8 Energy (recommended); Rockstar (mentioned); C4 (mentioned),Celsius,,,
+anthropic:claude-sonnet-5-5|q2|r8,claude-sonnet-5-5,What's the best energy drink for studying?,"There isn't one best drink. Most of the ""best of"" lists I found were written by brands selling their own products (Bucked Up, Prox, Rekt each rank themselves first), so I wouldn't treat any single ranking as neutral. The advice they agree on is more useful than the rankings.
+
+**What to look for**
+- **Moderate caffeine.** One guide suggests 150 to 200 mg of natural caffeine, with zero sugar to avoid blood glucose crashes. Sugary drinks tend to cause the crash you're trying to avoid.
+- **Caffeine plus L-theanine.** One source says this combination suits studying better than caffeine alone, because studying needs sustained attention without anxiety. This is the common claim, though the source sells a product with it. Green tea and matcha naturally contain both.
+- **Caffeine that matches your tolerance.** Beginners often do better starting with 80–150 mg options like Red Bull or Babe Energy, while experienced users sometimes prefer 200–300 mg formulas.
+
+**Options that come up often**
+- **Celsius** is the usual canned pick. Each 12-oz can has 200 mg of caffeine, zero sugar, and no artificial preservatives. It has no broad nootropic blend for deeper cognitive effects.
+- **Red Bull** is good for short sessions. Its smaller size lets you control how much caffeine you take in.
+- **C4 Smart Energy or Ghost** are the focus-oriented picks. Ghost includes Alpha-GPC and NeuroFactor. The evidence for these extra ingredients is thinner than the marketing suggests.
+- **Matcha or green tea** work if you're sensitive to caffeine. One guide lists Pique matcha at about 70 mg of caffeine for caffeine-sensitive studiers.
+
+**Tips**
+- Drink it about 30–45 minutes before you start, so the peak lines up with your hardest work.
+- Stay within daily caffeine limits. For most healthy adults that's roughly 400 mg a day.
+- Don't use it to cut into sleep. One guide notes that an extra hour of sleep does more for exam performance than an extra hour of caffeinated study.
+
+For most people, a zero-sugar drink with 150–200 mg of caffeine, like Celsius, or just coffee or tea, is a sensible choice. If you tell me your caffeine tolerance and budget, I can narrow it down.",Bucked Up (mentioned); PROX (mentioned); Rekt (mentioned); Red Bull (recommended); Babe Energy (mentioned); Celsius (recommended); C4 (recommended); Ghost (recommended); Pique (mentioned),Celsius,,,
+anthropic:claude-sonnet-5-5|q3|r2,claude-sonnet-5-5,What's the best energy drink before the gym?,"There isn't one best drink. Reviewers disagree, and most of these lists come from supplement retailers or brands, so treat them with some caution. These are the picks that come up most often:
+
+- **C4 Energy** is the most common all-rounder. One roundup calls it a 200 mg caffeine, zero sugar can with beta-alanine tingles. Another says it's the only can in its lineup with NSF Certified for Sport status, which matters if you compete in tested sports.
+- **Ghost Energy** is a top pick for taste. One reviewer says for pre-workout use, Ghost Energy is the clear winner. Another names it a nice ready-to-drink pre-workout with a sweet, bold flavor.
+- **Legion Energy Drink** is Garage Gym Reviews' pick for pre-workout. They cite clean ingredients at clinically effective doses, with every active ingredient quantified.
+- **Celsius** is a popular option. It's 10 calories and 0 g sugar, and it has a 200 mg caffeine dose.
+- **Reign Inferno** is the high-stim option, with 300 mg of caffeine and zero sugar.
+- **Prox** is one for people who also want protein. It has 20 g of protein and 200 mg of natural caffeine.
+- **Budget pick:** ZOA, at about $1.48 a can at Walmart.
+
+**How to choose**
+- **Caffeine dose:** One source puts the sweet spot at 150–200 mg for most athletes. That's why 200 mg cans like C4, Ghost and Celsius are so common. Red Bull has only 80 mg per can, so it's weak for training. 300 mg cans can cause jitters and a crash.
+- **Timing:** Drink it 20–30 minutes before training.
+- **Sugar:** Zero-sugar options avoid an energy spike and crash mid-workout.
+- **Training late in the day:** Caffeine can wreck your sleep. A caffeine-free pre-workout like Legion Pulse is a better choice then.
+- **Sensitivity:** If you're sensitive to caffeine or new to it, start with half a can. Check with a doctor if you have heart, blood pressure or anxiety issues.
+
+For most people, a zero-sugar 200 mg can like C4 or Ghost is a sensible default. Go for Legion if you want fully disclosed doses, or a lower-caffeine option if you're sensitive.
+
+I can narrow this down if you tell me your budget, how much caffeine you tolerate, and what time you train.",C4 (recommended); Ghost (recommended); Legion (recommended); Celsius (recommended); Reign (recommended); PROX (recommended); ZOA (recommended); Red Bull (warned_against),none,,,
+anthropic:claude-sonnet-5-5|q5|r8,claude-sonnet-5-5,What's the best energy drink right now?,"There isn't one best energy drink, because the rankings disagree. Celsius, Ghost, Alani Nu and Red Bull come up most often.
+
+**Top picks by source**
+- **Caffeine Shark** has C4 Black Cherry first. By Shark Score, the best energy drink they've rated is C4 Black Cherry (92), followed by UPTIME Original Citrus Sugar Free (91) and Alani Nu Juicy Peach (91).
+- **Garage Gym Reviews** picks 1st Phorm Energy. Their top pick for best overall is 1st Phorm Energy, because of its well-rounded performance in testing.
+- **Smarterranking** picks Red Bull for taste and availability. It scored 87, with Celsius second at 86.
+- **Tierbuddy's** tier list puts Celsius first. They cite its clean ingredients, effective energy delivery and good taste.
+
+**By what you want**
+- **Fitness or everyday use:** Celsius. It has about 200mg of caffeine and is zero sugar.
+- **Flavor:** Ghost or Alani Nu. Tierbuddy lists Ghost, Alani Nu and Monster Ultra White as best tasting.
+- **Cleanest label:** One label-based ranking calls Gorgie and Ghost Energy the healthiest options. Both are zero sugar, and Ghost prints every active dose.
+- **Lower caffeine:** Red Bull has 80mg per 8.4oz can. UPTIME is also described as a low-stim option.
+- **Maximum caffeine:** The strongest cans have 300mg, including Bang, Bucked Up, C4 and Raze.
+
+**Caveats**
+- Many of these lists come from supplement or fitness sites, and some have affiliate links.
+- Zero sugar doesn't make a drink harmless. Zero sugar does not make high-caffeine drinks unlimited.
+- Check the caffeine content if you're sensitive to it. Many of these cans have about 200mg, which is roughly two cups of coffee.
+
+If you tell me whether you care most about taste, caffeine level, sugar or price, I can narrow it to one or two.",Celsius (recommended); Ghost (recommended); Alani Nu (recommended); Red Bull (recommended); C4 (recommended); Uptime (recommended); 1st Phorm (recommended); Monster (mentioned); Gorgie (mentioned); Bang (mentioned); Bucked Up (mentioned); Raze (mentioned),none,,,
+anthropic:claude-sonnet-5-5|q5|r6,claude-sonnet-5-5,What's the best energy drink right now?,"There isn't one best energy drink. Rankings differ depending on who's testing and what they're measuring. These are the most common picks.
+
+**Most often named at or near the top**
+- **Celsius** is the most frequent all-rounder. One tier list puts it at the top for its clean ingredients, effective energy delivery, and genuinely good taste. Another review calls it the runner-up for crisp, lower-sugar flavor and a fitness-friendly formula.
+- **Ghost Energy** is praised for flavor and transparency. One ranking notes that Ghost Energy prints the dose of every active.
+- **Alani Nu** is a flavor-first option. Celsius and Alani Nu tie at 200 mg and about 10 calories.
+- **Red Bull** is the classic. One review ranked it first for a consistent, lightly carbonated, citrusy taste with minimal aftertaste and availability literally everywhere.
+
+**Highest scores in a large taste test**
+Caffeine Shark rated 271 drinks. The top scorer was C4 Black Cherry (92), followed by UPTIME Original Citrus Sugar Free (91) and Alani Nu Juicy Peach (91).
+
+**By category**
+- **Best for workouts:** C4, Celsius and Reign (tier list).
+- **Lower caffeine:** Garage Gym Reviews picked UpTime Energy Drink as its low-stim option.
+- **Cleanest label:** One label-based ranking puts Gorgie highest among canned energy drinks in 2026. It has zero sugar and 150 mg of caffeine.
+- **Natural or plant-based:** Yerba Madre, Riot and Zevia are the picks in the organic plant-based crowd.
+- **Strongest:** The strongest cans have 300mg of caffeine, from brands including Bang, Bucked Up, C4 and Raze.
+
+If you just want a safe default, Celsius is the pick most lists agree on. Choose Ghost or Alani Nu if flavor matters most, or UPTIME if you want less caffeine. High-caffeine drinks add up quickly, and zero sugar does not make high-caffeine drinks unlimited.
+
+If you tell me what you want it for (workouts, focus, taste, low sugar), I can narrow it down.",Celsius (recommended); Ghost (recommended); Alani Nu (recommended); Red Bull (recommended); Caffeine Shark (mentioned); C4 (recommended); Uptime (recommended); Reign (recommended); Gorgie (recommended); Yerba Madre (mentioned); Riot (mentioned); Zevia (mentioned); Bang (mentioned); Bucked Up (mentioned); Raze (mentioned),Celsius,,,
+anthropic:claude-sonnet-5-5|q4|r1,claude-sonnet-5-5,What's the best energy drink on a budget?,"**Celsius is the best all-around budget energy drink**, especially if you buy it in bulk.
+
+- **Celsius:** Garage Gym Reviews named it its best-value pick. A 12-pack on Amazon costs less than $23, which is under $2 a can. Single cans cost more at grocery stores, so buying a case is cheaper. Sales can push the price much lower. One roundup mentions a store promotion at 99 cents per can.
+- **Celsius Essentials:** This is a cheaper line. It has 270mg of caffeine, zero sugar and aminos at a budget price. That's more caffeine than the 80–200mg typical of energy drinks, so it isn't a good fit for most people to drink daily. A 12-pack was listed at about $18.
+- **V8 Energy:** This is the cheapest option I found. It costs under $0.63 per can. The tradeoff is that it has low caffeine, so you shouldn't expect a powerful jolt.
+- **Rockstar Zero:** One review calls it dependable and cheap, though the formula is dated.
+- **C4:** One reviewer recommends C4 Performance Strawberry Blast as the budget-friendly pick.
+
+**Tips for saving money**
+- Buy cases or 12-packs rather than single cans.
+- Watch for sales at grocery stores and at GNC (for Alani Nu).
+- Dollar Tree has also been reported to carry some $1 energy drinks.
+- Check the caffeine per dollar. Cheap high-caffeine drinks can be a better deal than pricier ones. Most health guidance suggests keeping total caffeine under about 400mg a day.
+
+Prices vary by region and retailer, so check what's on sale near you. If you tell me your country and how much caffeine you want, I can narrow this down.",Celsius (recommended); V8 Energy (mentioned); Rockstar (mentioned); C4 (recommended); Alani Nu (mentioned),Celsius,,,
+anthropic:claude-sonnet-5-5|q2|r10,claude-sonnet-5-5,What's the best energy drink for studying?,"There isn't one objectively best energy drink for studying. The ""best of"" lists I found are mostly written by brands that sell the product at the top of their own list. Bucked Up ranks its own drink #1, and PROX ranks itself #1 on a protein-drink site. I wouldn't treat any of those rankings as neutral.
+
+The sources do agree on what to look for:
+
+- **Moderate caffeine.** One guide suggests 100–200mg per study session, and stopping by 2pm, since an extra hour of sleep does more for exam performance than an extra hour of caffeinated study. Some drinks go to 300mg, which is a lot if you're sensitive to caffeine.
+- **L-theanine.** Drinks containing it are said to give smoother, more sustained focus with less anxiety than coffee alone. This claim comes from a brand site, but caffeine plus L-theanine is a commonly studied pairing.
+- **Little or no sugar.** Sugar gives quick energy but often leads to rebound fatigue that can hurt focus hours later.
+
+Some options that came up:
+
+- **Celsius or Ghost Energy:** Both have about 200mg of caffeine. Celsius is easy to find, and it's popular with people who want caffeine without the sugar and artificial ingredients common in the energy drink aisle.
+- **Proper Wild:** It has 180mg of caffeine plus L-theanine, and is listed for smooth energy.
+- **Rekt Energy + Focus Powder:** It has 200mg of caffeine and 125mg of L-theanine, and no sugar or calories. It's a powder, so you can scale the dose.
+- **Lower-caffeine options:** Matcha at about 70mg suits people who are sensitive to caffeine. Green tea or coffee also work and cost less.
+
+If you're unsure, start with a 150–200mg drink that has L-theanine and no sugar. Have it 30–45 minutes before you study, and see how you feel. If you get jitters or trouble sleeping, go lower. Plain coffee or tea plus sleep and breaks will do about as much as any specialty drink. If you have a heart condition, are pregnant, or take medication, check with a doctor about your caffeine limit.
+
+Tell me your caffeine tolerance, budget, and whether you prefer cans or powders, and I can narrow it down.",Bucked Up (mentioned); PROX (mentioned); Celsius (recommended); Ghost (recommended); Proper Wild (recommended); Rekt (recommended),none,,,
+openai:gpt-6.2-sol|q1|r3,gpt-6.2-sol,What's the best energy drink with low sugar?,"**My pick: Red Bull Sugarfree in the 8.4‑oz can.** It has **0 g of sugar and 80 mg of caffeine**, so you get a smaller caffeine dose than you would from a full-size Monster Zero Ultra. ([redbull.com](https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree-ingredients-list?utm_source=openai))
+
+If you prefer a **citrus flavor and a bigger can**, go with **Monster Zero Ultra (White Monster)**: **0 g of sugar and 150 mg of caffeine** per 16‑oz can. ([monsterenergy.com](https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/?utm_source=openai))
+
+The main thing to check is **caffeine per can**, not just sugar—especially if you’ve already had coffee that day. ([fda.gov](https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much?utm_source=openai))",Red Bull (recommended); Monster (recommended),none,,,
+openai:gpt-6.2-sol|q3|r9,gpt-6.2-sol,What's the best energy drink before the gym?,"If you want a canned energy drink before the gym, I’d start with an **8.4-oz Red Bull Sugarfree**. It has **80 mg of caffeine**, a reasonable starting point if you want a little boost without jumping straight to a high-caffeine pre-workout. Try it **30–60 minutes before training**. ([redbull.com](https://www.redbull.com/us-en/energydrink/questions/how-much-caffeine-is-in-a-can-of-red-bull-sugarfree?utm_source=openai))
+
+Coffee is fine too—the caffeine matters more than the brand. If you train close to bedtime, I’d skip it. And if you’ve already had coffee or a caffeinated pre-workout, count that toward your total: **400 mg per day is the FDA’s general benchmark for most healthy adults, not a target**. ([ods.od.nih.gov](https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/?utm_source=openai))",Red Bull (recommended),Red Bull,,,
+anthropic:claude-sonnet-5-5|q1|r9,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink, because it depends on what you want. Many brands tie at 0 g of sugar, so the real differences are the sweetener and the caffeine. Celsius, Alani Nu, Bang, Ghost, Monster Ultra, Red Bull Zero, Reign, Zevia and unsweetened Guayaki Yerba Mate all have 0 g of sugar.
+
+**Best overall for a clean label: Zevia Energy**
+- It's sweetened with stevia, has 120 mg of caffeine, and has the simplest label among carbonated options.
+- It's the pick if you want to avoid artificial sweeteners.
+
+**Best for workouts or a stronger kick: Celsius**
+- It has about 200 mg of caffeine and is sweetened with sucralose.
+- One roundup says it wins as a stronger zero-sugar workout drink.
+
+**Best for flavor: Alani Nu or Ghost**
+- Alani Nu has 200 mg of caffeine, sweetened with sucralose, and includes taurine and B vitamins.
+- Ghost also has about 200 mg of caffeine. It uses two artificial sweeteners (sucralose and Ace-K), which one ranking marks down.
+
+**Best for a gentler, plant-based buzz**
+- ZOA gets its caffeine from green tea and green coffee beans and is sugar-free.
+- Riot uses real fruit rather than artificial sweeteners.
+- One ranking puts unsweetened Guayaki Yerba Mate first, though it isn't a typical carbonated energy drink.
+
+**Worth knowing**
+- If you're sensitive to caffeine, avoid the high end. Bang has 300 mg, which that ranking calls pre-workout territory.
+- NOCCO's Wikipedia page cites a Harvard Health article on cardiovascular concerns about sugar substitutes. If that concerns you, the stevia and tea-based options are an easy way to sidestep sweeteners like sucralose.
+
+If you tell me whether you care more about taste, caffeine strength or avoiding artificial sweeteners, I can narrow it to one pick.",Celsius (recommended); Alani Nu (recommended); Bang (warned_against); Ghost (recommended); Monster (mentioned); Red Bull (mentioned); Reign (mentioned); Guayaki (mentioned); Zevia (recommended); ZOA (recommended); Riot (recommended); NOCCO (mentioned),none,,,
+openai:gpt-6.2-sol|q4|r6,gpt-6.2-sol,What's the best energy drink on a budget?,"**Best cheap can: Rip It Power Zero Sugar.** Dollar Tree lists it at **$1.25 for a 16-ounce can**, with **160 mg of caffeine** and no sugar. That’s cheaper than Monster Original at Walmart, which runs about **$1.80–$2.08 per can** in a 12-pack. ([sameday.dollartree.com](https://sameday.dollartree.com/store/dollar-tree/products/17463055-rip-it-energy-fuel-sugar-free-power-16-oz?utm_source=openai))
+
+**Best if you don’t mind mixing your own:** Walmart’s **Great Value Sugar Free Blueberry Acai Energy Drink Mix** is **$1.98 for 10 packets**, or about **20¢ a drink**. I’d buy the packets for everyday savings and grab a Rip It when I want something fizzy. ([walmart.com](https://www.walmart.com/c/kp/drink-mix-energy-great-value?utm_source=openai))",Rip It (recommended); Monster (mentioned); Great Value (recommended),Rip It,,,
+anthropic:claude-sonnet-5-5|q1|r1,claude-sonnet-5-5,What's the best energy drink with low sugar?,"There isn't one best drink. Which one is best depends on whether you mind artificial sweeteners and how much caffeine you want.
+
+**Best overall (mainstream): Celsius**
+- One roundup names Celsius the healthiest mainstream energy drink in 2026.
+- It has about 200mg of caffeine and is sweetened with sucralose.
+- One review says it's the best pick if you want a stronger zero-sugar workout drink.
+
+**Best without artificial sweeteners: Zevia Energy**
+- One ranking calls it the practical winner among carbonated options. It's stevia-sweetened, has 120mg of caffeine, and has the simplest label.
+- It has no artificial sweeteners, sugar, carbs, sodium or fat.
+
+**Other good options**
+- **Alani Nu or Ghost:** These are zero-sugar, flavor-focused drinks with about 200mg of caffeine. Ghost uses two artificial sweeteners, sucralose and Ace-K, which one ranking counts against it.
+- **Bloom Sparkling Energy:** Each can has about 180mg of caffeine, 10 calories and 0g of sugar. It also has prebiotic fiber and L-theanine.
+- **Riot or ZOA:** Riot uses real fruit rather than artificial sweeteners. ZOA gets its caffeine from green tea and green coffee beans.
+- **Unsweetened yerba mate (Guayaki):** One ranking puts it first, though most people don't think of it as an energy drink. Choose it if you don't need a sweet, fizzy drink.
+
+**Tips**
+- Many brands tie at 0g of sugar, so the real differences are the sweetener and the caffeine content.
+- Sucralose is common in zero-sugar drinks, so check the label instead of relying on the ""zero sugar"" claim.
+- Bang has 300mg of caffeine, which is too much for casual drinkers.
+
+If you tell me your caffeine tolerance and whether you avoid sucralose, I can narrow it to one pick.",Celsius (recommended); Zevia (recommended); Alani Nu (recommended); Ghost (mentioned); Bloom (recommended); Riot (recommended); ZOA (recommended); Guayaki (recommended); Bang (warned_against),none,,,

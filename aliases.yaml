@@ -1,7 +1,7 @@
 # Canonical brand: [other ways the same brand is written]
 # Matching is case-insensitive. A name that STARTS WITH a known brand or alias
 # (e.g. "Celsius Sparkling Orange") also maps to that brand. Unknown brands keep their own name.
-Red Bull: [Red Bull Sugarfree, Red Bull Sugar Free, Red Bull Zero, Red Bull Energy Drink]
+Red Bull: [Sugarfree Red Bull, Red Bull Sugarfree, Red Bull Sugar Free, Red Bull Zero, Red Bull Energy Drink]
 Monster: [Monster Energy, Monster Ultra, Monster Zero Ultra, Monster Energy Zero Ultra]
 Celsius: [Celsius Essentials, Celsius Live Fit]
 Bloom: [Bloom Energy, Bloom Nutrition]
@@ -13,3 +13,21 @@ Reign: [Reign Total Body Fuel, Reign Storm]
 Prime: [Prime Energy]
 Bang: [Bang Energy]
 ZOA: [ZOA Energy]
+Guayaki: [Guayaki Yerba Mate, Guayaki Unsweetened Yerba Mate]
+Legion: [Legion Energy, Legion Energy Drink, Legion Pulse, Legion Pulse Stim-Free]
+PROX: [Prox]
+Uptime: [UpTime Energy Drink, UPTIME Original Citrus Sugar Free]
+Zevia: [Zevia Energy]
+Summit: [Summit Gridlock]
+Rip It: [Rip It Power]
+Liquid Death: [Liquid Death Sparkling Energy]
+Bucked Up: [Bucked Up LFG, LFG]
+Jocko Fuel: [Jocko Fuel GO, Jocko Go]
+Rekt: [Rekt Energy + Focus Powder]
+Huel: [Huel Energy+]
+1st Phorm: [1st Phorm Energy, Phorm Energy]
+
+# Names the extractor sometimes picks up that are NOT product brands (review sites, publishers,
+# retailers). They are dropped and listed per answer as "excluded", so nothing disappears silently.
+_not_brands: [Garage Gym Reviews, Smarter Ranking, Smarterranking, SugarMinder, Tierbuddy,
+              MyExercisePlan, Amazon, Cook if Ya]
