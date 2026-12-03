@@ -142,12 +142,16 @@ def renormalize(ext_latest: dict, raw_latest: dict) -> dict:
 # ---------- readers ----------
 
 def mock_reader(text: str) -> dict:
-    """Rule-based stand-in used in mock mode (free, no API)."""
-    from aivis.providers.mock_p import FAKE_BRANDS
-    top = re.search(r"top pick is (\w+)", text)
-    warned = set(re.findall(r"Avoid (\w+)", text))
-    brands = [{"name": b, "stance": "warned_against" if b in warned else "recommended"}
-              for b in FAKE_BRANDS if b in text]
+    """Rule-based stand-in used in demo mode (free, no API). It understands the demo's phrasing."""
+    from aivis.providers.mock_p import BRANDS
+    top = re.search(r"My pick: ([^.*]+)\.", text)
+    brands = []
+    for b in BRANDS:
+        if b not in text:
+            continue
+        stance = ("warned_against" if f"Avoid {b} " in text else
+                  "mentioned" if f"{b} is also widely available" in text else "recommended")
+        brands.append({"name": b, "stance": stance})
     return {"brands": brands, "top_pick": top.group(1) if top else "none"}
 
 

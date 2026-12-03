@@ -24,7 +24,7 @@ def check_keys(cfg: dict) -> None:
 
 def banner(mock: bool) -> None:
     if mock:
-        print("=" * 60 + "\n  MOCK MODE — fake data, $0, saved to data/mock/ only\n" + "=" * 60)
+        print("=" * 60 + "\n  DEMO MODE — fake answers, no API calls, $0. Saved to data/mock/ only\n" + "=" * 60)
 
 
 def cmd_pilot(cfg: dict, mock: bool) -> None:
@@ -52,7 +52,7 @@ def cmd_pilot(cfg: dict, mock: bool) -> None:
     print(f"\nESTIMATED FULL RUN: ${total_est:.2f} (+ extraction, roughly a few cents). "
           f"Based on 1 call per model, so treat it as rough; add a margin.")
     print(f"max_spend_usd is ${cfg['max_spend_usd']:.2f}. Spent so far: ${stats['spent']:.4f}")
-    print("Review the answers above, then run:  python -m aivis run" + (" --mock" if mock else ""))
+    print("If the answers look right, run the full study:  python -m aivis run" + (" --mock" if mock else ""))
 
 
 def cmd_status(cfg: dict, mock: bool) -> None:
@@ -64,30 +64,61 @@ def cmd_status(cfg: dict, mock: bool) -> None:
           f"spent ${total_spent(mock):.4f} of ${cfg['max_spend_usd']:.2f}")
 
 
+def open_report(path) -> None:
+    import webbrowser
+    print("Report:", path)
+    webbrowser.open(path.resolve().as_uri())
+
+
+def full_run(cfg: dict, mock: bool) -> None:
+    """Calls -> extraction -> report, in one go. Safe to re-run: finished work is skipped."""
+    from aivis.report import build_report
+    stats = run_calls(cfg, plan_calls(cfg), mock)
+    print(f"Calls: {stats['ok']} new ok, {stats['error']} failed. Extracting brands...")
+    extract.run_extraction(cfg, mock, total_spent(mock))
+    open_report(build_report(cfg, mock))
+    if stats["error"] or stats["stopped_for_budget"]:
+        print("Some calls did not finish. Fix the cause and run the same command again.")
+
+
 def main() -> None:
     load_dotenv()
-    ap = argparse.ArgumentParser(prog="aivis", description="AI visibility study")
-    ap.add_argument("command", choices=["pilot", "run", "status", "extract", "sample", "score", "report"])
-    ap.add_argument("--mock", action="store_true", help="fake data, no API calls, no cost")
+    ap = argparse.ArgumentParser(
+        prog="aivis", description="Measure which brands AI models recommend.",
+        epilog="Typical use:  demo  (free try-out)  ->  pilot  ->  run  ->  review  ->  score")
+    ap.add_argument("command", choices=["demo", "pilot", "run", "review", "score", "report", "status", "extract"],
+                    help="demo: free demo data + report | pilot: 1 real call per model + cost estimate | "
+                         "run: all calls + extraction + report | review: export 30 answers to hand-check | "
+                         "score: read your hand-check | report: rebuild the report | status: progress and spend")
+    ap.add_argument("--mock", action="store_true", help="use free demo data instead of real APIs")
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
     cfg = load_config(args.config)
-    banner(args.mock)
+    mock = args.mock or args.command == "demo"
+    banner(mock)
+
+    if args.command == "demo":
+        import shutil
+        shutil.rmtree(data_dir(True))  # fresh demo every time; real data is never touched
+        return full_run(cfg, mock=True)
     if args.command == "status":
-        return cmd_status(cfg, args.mock)
-    if args.command == "sample":
-        return print("Wrote", extract.export_sample(cfg, args.mock),
-                     "\nFill in the two y/n columns, save, then run: python -m aivis score")
+        return cmd_status(cfg, mock)
+    if args.command == "review":
+        return print("Wrote", extract.export_sample(cfg, mock),
+                     "\nOpen it in Excel/Sheets, put y or n in the two *_correct columns, save as CSV,"
+                     "\nthen run:  python -m aivis score")
     if args.command == "score":
-        return print(extract.score_sample(args.mock))
+        from aivis.report import build_report
+        print(extract.score_sample(mock))
+        return open_report(build_report(cfg, mock))
     if args.command == "report":
         from aivis.report import build_report
-        return print("Wrote", build_report(cfg, args.mock))
-    if not args.mock:
+        return open_report(build_report(cfg, mock))
+    if not mock:
         check_keys(cfg)
     if args.command == "pilot":
-        cmd_pilot(cfg, args.mock)
+        cmd_pilot(cfg, mock)
     elif args.command == "extract":
-        extract.run_extraction(cfg, args.mock, total_spent(args.mock))
+        extract.run_extraction(cfg, mock, total_spent(mock))
     else:
-        print(run_calls(cfg, plan_calls(cfg), args.mock))
+        full_run(cfg, mock)

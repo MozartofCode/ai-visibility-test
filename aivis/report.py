@@ -6,6 +6,7 @@ precomputed table to show for the chosen filters and draws the bars.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,8 +64,11 @@ def build_report(cfg: dict, mock: bool) -> Path:
         "answers": sorted(answers, key=lambda a: (a["model_requested"], a["q_index"], a["repeat"])),
     }
     commentary = Path("commentary.html").read_text() if Path("commentary.html").exists() else ""
+    commentary = re.sub(r"<!--.*?-->", "", commentary, flags=re.S).strip()
+    if commentary:  # the section only appears once you've written something
+        commentary = f'<section class="card commentary"><h2>Commentary</h2>{commentary}</section>'
     html = (Path(__file__).parent / "template.html").read_text()
-    html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}" + (" [MOCK]" if mock else ""))
+    html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}" + (" [DEMO]" if mock else ""))
                 .replace("__COMMENTARY__", commentary)
                 .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     out = d / "report.html" if mock else Path("docs") / "index.html"  # mock never goes to docs/

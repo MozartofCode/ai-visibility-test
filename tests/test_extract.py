@@ -54,9 +54,12 @@ def test_warning_stance_kept():
 
 
 def test_mock_reader():
-    r = mock_reader("[MOCK DATA] My top pick is Voltra. ZapCan is fine. Avoid Kinetik if sensitive.")
-    assert r["top_pick"] == "Voltra"
-    assert {"name": "Kinetik", "stance": "warned_against"} in r["brands"]
+    r = mock_reader("[DEMO DATA]\n**My pick: Red Bull.** Good.\n- **Celsius**: ok.\n"
+                    "Avoid Bang if sensitive.\nMonster is also widely available.")
+    assert r["top_pick"] == "Red Bull"
+    assert {"name": "Bang", "stance": "warned_against"} in r["brands"]
+    assert {"name": "Monster", "stance": "mentioned"} in r["brands"]
+    assert {"name": "Celsius", "stance": "recommended"} in r["brands"]
 
 
 def test_not_brands_are_excluded_and_listed():

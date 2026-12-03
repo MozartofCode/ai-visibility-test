@@ -17,24 +17,26 @@ cp .env.example .env    # then add your keys; .env is gitignored
 ```
 Python 3.9+ works; 3.11+ recommended.
 
-## Run
+## Use it
 
-| Step | Command | What it does |
+Try it free first (fake demo answers, no API calls, opens the report):
+```bash
+.venv/bin/python -m aivis demo
+```
+
+Then, for a real study:
+
+| Step | Command | What happens |
 |---|---|---|
-| 0 | `python -m aivis pilot --mock` | Free dry run with fake data (saved to `data/mock/`, never mixed with real data) |
-| 1 | `python -m aivis pilot` | 1 question × 1 run per model. Prints the answers and an estimated cost for the full run |
-| 2 | `python -m aivis run` | Full run. Resumable: re-run after a crash and it continues where it stopped |
-| 3 | `python -m aivis extract` | Pulls brands, stance and top pick out of each answer |
-| 4 | `python -m aivis sample` | Writes `data/real/review_sample.csv` (30 random answers) for your hand check |
-| 5 | `python -m aivis score` | Reads your y/n marks and records the extraction error rate |
-| 6 | `python -m aivis report` | Builds `docs/index.html` |
-| any | `python -m aivis status` | Done / failed / remaining calls and money spent |
+| 1 | `python -m aivis pilot` | 1 real call per model. Shows the answers and the estimated cost of the full run |
+| 2 | `python -m aivis run` | All calls, then brand extraction, then opens the report. Safe to re-run: finished calls are skipped |
+| 3 | `python -m aivis review` | Exports 30 random answers to `data/real/review_sample.csv`. Mark each y/n |
+| 4 | `python -m aivis score` | Reads your marks and adds the error rate to the report |
 
-Add `--mock` to any command to use fake data. Use `.venv/bin/python` or activate the venv first.
+Other commands: `report` (rebuild and open the report), `status` (progress and money spent).
+Edit the study in `config.yaml`; write your commentary in `commentary.html` (the section is hidden while empty).
 
-**Your commentary:** write it in `commentary.html`. It is inserted into the report every time it is rebuilt.
-
-**Publish:** commit `docs/index.html`, then on GitHub go to *Settings → Pages → Deploy from branch → main / docs*.
+**Publish:** commit `docs/index.html`, then in GitHub go to Settings → Pages → Deploy from branch → `main` / `docs`.
 
 ## Cost and safety
 
