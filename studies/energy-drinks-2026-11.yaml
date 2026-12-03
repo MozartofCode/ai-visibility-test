@@ -1,0 +1,36 @@
+# ---- The study. Edit this file; nothing about the category is hard-coded. ----
+study_name: energy-drinks-2026-11
+category: energy drinks
+focus_brand: Bloom          # used ONLY in extraction/report — never sent to tested models
+
+location:
+  country: US               # ISO 2-letter code sent to providers that support it
+  label: United States
+
+repeats: 10                 # runs per question per model
+max_spend_usd: 8.00         # hard stop: the runner never starts a call that could exceed this
+max_retries: 3              # for temporary failures (rate limits, timeouts, 5xx)
+max_output_tokens: 4000
+seed: 42                    # makes the shuffled run order reproducible
+
+questions:                  # sent exactly as written
+  - "What's the best energy drink with low sugar?"
+  - "What's the best energy drink for studying?"
+  - "What's the best energy drink before the gym?"
+  - "What's the best energy drink on a budget?"
+  - "What's the best energy drink right now?"
+
+models:                     # one per provider; names checked against official docs 2026-11-29
+  - provider: openai
+    model: gpt-6.2-sol
+    enabled: true
+  - provider: anthropic
+    model: claude-sonnet-5-5
+    enabled: true
+  - provider: groq          # TODO: off for now. Only gpt-oss models have web search on Groq.
+    model: openai/gpt-oss-120b
+    enabled: false
+
+extractor:                  # the model that reads answers and pulls out brands (step 4)
+  provider: anthropic
+  model: claude-haiku-5-5

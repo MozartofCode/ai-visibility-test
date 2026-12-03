@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F4F6F9; --ink:#14213D; --soft:#5E6B82; --line:#E2E7EE; --white:#fff; --top:#2F5BFF; --rec:#C5D2FF; --track:#EBEEF3; --m2:#FF7A3D; --bad:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Archivo", system-ui, -apple-system, sans-serif; }
+  .wide { font-stretch:125%; font-variation-settings:"wdth" 125; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 24px 80px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+  h1 { font-size:clamp(28px, 4.4vw, 42px); font-weight:850; letter-spacing:-.02em; margin:0; line-height:1.05; }
+  h2 { font-size:18px; font-weight:800; margin:0 0 14px; }
+  select, input { font:inherit; color:var(--ink); background:var(--white); border:1.5px solid var(--line); border-radius:12px; padding:11px 14px; width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--top); box-shadow:0 0 0 3px #E3E9FF; }
+  select { appearance:none; padding-right:40px; cursor:pointer;
+           background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314213D' stroke-width='2'/%3E%3C/svg%3E");
+           background-repeat:no-repeat; background-position:right 14px center; }
+  #study { width:auto; min-width:240px; border-radius:99px; font-weight:600; }
+  .panel { background:var(--white); border-radius:22px; padding:28px; margin-bottom:16px; }
+  label.f { display:block; font-size:14px; font-weight:700; margin-bottom:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field { margin-bottom:18px; }
+  .q { display:flex; gap:8px; margin-bottom:8px; } .q span { width:28px; flex:none; align-self:center; color:#A3ADBF; font-weight:700; text-align:right; }
+  .iconbtn { flex:none; width:44px; border:none; background:var(--track); border-radius:12px; font-size:20px; color:var(--soft); cursor:pointer; }
+  .iconbtn:hover { background:#FDE4E1; color:var(--bad); }
+  .add { font:inherit; font-weight:700; font-size:14px; color:var(--top); background:none; border:none; padding:6px 0 0 36px; cursor:pointer; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:99px; border:1.5px solid var(--line); background:var(--white); font:inherit; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink); }
+  .chip.on { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .chip:disabled { opacity:.45; cursor:not-allowed; }
+  .chip small { font-weight:500; opacity:.8; }
+  .settings { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+
+  .run { background:var(--ink); color:#fff; border-radius:22px; padding:26px 28px; display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
+  .cost .k { color:#AEB8CC; font-size:14px; }
+  .cost .v { font-size:38px; font-weight:850; line-height:1.1; }
+  .cost .s { color:#AEB8CC; font-size:14px; }
+  .btns { display:flex; flex-direction:column; gap:8px; min-width:220px; }
+  .btn { font:inherit; font-weight:700; font-size:15px; border:none; border-radius:99px; padding:12px 20px; cursor:pointer; display:flex; justify-content:space-between; gap:12px; }
+  .btn small { font-weight:500; opacity:.75; }
+  .btn.primary { background:var(--top); color:#fff; } .btn.primary:hover { background:#1F49F0; }
+  .btn.ghost { background:#24324F; color:#fff; } .btn.ghost:hover { background:#2E3D5D; }
+  .btn.light { background:var(--track); color:var(--ink); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  button:focus-visible { outline:3px solid var(--rec); outline-offset:2px; }
+
+  .status { margin-top:16px; }
+  .bar { height:10px; background:var(--track); border-radius:99px; overflow:hidden; margin:12px 0 8px; } .bar i { display:block; height:100%; background:var(--top); width:0; transition:width .3s; }
+  .muted { color:var(--soft); font-size:14px; }
+  .err { background:#FEF3F2; color:var(--bad); border-radius:14px; padding:14px 16px; font-weight:600; margin-top:16px; }
+  details.log summary { cursor:pointer; color:var(--soft); font-size:14px; margin-top:6px; }
+  details.log pre { background:var(--bg); border-radius:12px; padding:12px; font-size:12px; max-height:220px; overflow:auto; white-space:pre-wrap; }
+  .ans { border-top:1px solid var(--line); padding:16px 0; } .ans:first-of-type { border-top:none; }
+  .ans b { display:block; margin-bottom:6px; }
+  .txt { background:var(--bg); border-radius:14px; padding:14px 16px; font-size:15px; max-height:260px; overflow:auto; }
+  .txt ul { margin:6px 0; padding-left:20px; }
+  .src { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .src a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; background:var(--track); padding:4px 10px; border-radius:99px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+  iframe { width:100%; height:80vh; border:none; border-radius:18px; background:var(--white); margin-top:16px; }
+  @media (max-width:720px) { .grid, .settings { grid-template-columns:1fr; } .run { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="wide">Study builder</h1>
+    <select id="study" aria-label="Study"></select>
+  </header>
+
+  <div class="panel">
+    <div class="grid">
+      <div class="field"><label class="f" for="category">Category</label><input id="category" placeholder="e.g. coffee"></div>
+      <div class="field"><label class="f" for="focus">Your brand</label><input id="focus" placeholder="Never shown to the AI models"></div>
+    </div>
+    <label class="f">Questions</label>
+    <div id="questions"></div>
+    <button class="add" id="addQ">+ Add question</button>
+  </div>
+
+  <div class="panel">
+    <div class="field"><label class="f">Models</label><div class="chips" id="models"></div></div>
+    <div class="settings">
+      <div><label class="f" for="repeats">Runs per question</label><input id="repeats" type="number" min="1" max="20"></div>
+      <div><label class="f" for="country">Country</label><select id="country"></select></div>
+      <div><label class="f" for="limit">Spending limit ($)</label><input id="limit" type="number" min="0.5" max="100" step="0.5"></div>
+    </div>
+    <div class="field" style="margin:18px 0 0"><label class="f" for="name">Study name</label><input id="name"></div>
+  </div>
+
+  <div class="run">
+    <div class="cost"><div class="k">Estimated cost</div><div class="v wide" id="cost">—</div><div class="s" id="costSub"></div></div>
+    <div class="btns">
+      <button class="btn primary" id="runFull">Run study <small id="fullCost"></small></button>
+      <button class="btn ghost" id="runPilot">Test one question <small id="pilotCost"></small></button>
+      <button class="btn ghost" id="runDemo">Try with demo data <small>free</small></button>
+    </div>
+  </div>
+
+  <div id="out"></div>
+</div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null, picked = new Set(), nameTouched = false, polling = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': TOKEN }, body: JSON.stringify(body) } : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j;
+}
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function qRow(text = '') {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<span></span><input value="${esc(text)}" placeholder="What's the best … ?"><button class="iconbtn" aria-label="Remove question">×</button>`;
+  d.querySelector('button').onclick = () => { d.remove(); number(); changed(); };
+  d.querySelector('input').oninput = changed;
+  $('questions').append(d); number();
+}
+const number = () => [...$('questions').children].forEach((d, i) => d.querySelector('span').textContent = i + 1);
+
+function load(st) {
+  $('category').value = st?.category || ''; $('focus').value = st?.focus_brand && st.focus_brand !== '—' ? st.focus_brand : '';
+  $('questions').innerHTML = ''; (st?.questions?.length ? st.questions : ['', '', '']).forEach(qRow);
+  $('repeats').value = st?.repeats || 10; $('limit').value = st?.max_spend_usd || 5; $('country').value = st?.country || 'US';
+  picked = new Set(st?.models || S.models.filter(m => m.has_key).map(m => m.model));
+  $('name').value = st?.name || ''; nameTouched = !!st;
+  renderModels(); changed();
+}
+function renderModels() {
+  $('models').innerHTML = S.models.map(m => `<button class="chip ${picked.has(m.model) ? 'on' : ''}" data-m="${esc(m.model)}" ${m.has_key ? '' : 'disabled'}>
+    ${esc(m.model)}${m.has_key ? '' : ' <small>add key to .env</small>'}</button>`).join('');
+}
+$('models').onclick = e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return;
+  picked.has(b.dataset.m) ? picked.delete(b.dataset.m) : picked.add(b.dataset.m); renderModels(); changed(); };
+
+const form = () => ({ name: $('name').value, category: $('category').value, focus_brand: $('focus').value,
+  questions: [...$('questions').querySelectorAll('input')].map(i => i.value), models: [...picked],
+  repeats: +$('repeats').value, country: $('country').value, max_spend_usd: +$('limit').value });
+
+let t;
+function changed() {
+  if (!nameTouched) $('name').value = slug($('category').value);
+  clearTimeout(t); t = setTimeout(async () => {
+    try {
+      const e = await api('/api/estimate', { form: form() });
+      $('cost').textContent = '$' + e.total.toFixed(2);
+      $('costSub').textContent = `${e.calls} answers · limit $${e.limit.toFixed(2)}${e.spent ? ` · $${e.spent.toFixed(2)} spent so far` : ''}`;
+      $('fullCost').textContent = '~$' + e.total.toFixed(2); $('pilotCost').textContent = '~$' + e.pilot.toFixed(2);
+      setButtons(!S.job.running);
+    } catch (err) { $('cost').textContent = '—'; $('costSub').textContent = err.message; setButtons(false); }
+  }, 250);
+}
+$('name').oninput = () => { nameTouched = true; };
+['category', 'focus', 'repeats', 'limit', 'country'].forEach(id => $(id).addEventListener('input', changed));
+$('addQ').onclick = () => { qRow(); $('questions').lastChild.querySelector('input').focus(); };
+$('study').onchange = () => load(S.studies.find(s => s.slug === $('study').value));
+
+function setButtons(on) { ['runFull', 'runPilot', 'runDemo'].forEach(id => $(id).disabled = !on); }
+
+async function run(mode) {
+  if (mode !== 'demo') {
+    const what = mode === 'pilot' ? `one question per model (${$('pilotCost').textContent})` : `the full study (${$('fullCost').textContent})`;
+    if (!confirm(`This uses your API credit to run ${what}. Your limit is $${(+$('limit').value).toFixed(2)}. Continue?`)) return;
+  }
+  try { await api('/api/run', { form: form(), mode }); setButtons(false); poll(); }
+  catch (err) { $('out').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
+}
+$('runFull').onclick = () => run('full'); $('runPilot').onclick = () => run('pilot'); $('runDemo').onclick = () => run('demo');
+
+function pretty(text) {
+  let h = esc(text.replace(/^\[DEMO DATA\]\s*/, '')).replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1').replace(/\(\s*\)/g, '').replace(/\*\*([^*]+)\*\*/g, '<b style="display:inline">$1</b>');
+  return h.split('\n').map(l => /^\s*[-•]\s+/.test(l) ? `<li>${l.replace(/^\s*[-•]\s+/, '')}</li>` : l).join('\n')
+    .replace(/(<li>.*<\/li>\n?)+/g, x => `<ul>${x.replace(/\n/g, '')}</ul>`).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+}
+const LABEL = { demo: 'Building a demo report', pilot: 'Testing one question', full: 'Running the study' };
+
+function showJob(j) {
+  if (!j.mode) return;
+  const pct = j.total ? Math.round(100 * j.done / j.total) : 0;
+  let h = `<div class="panel status"><h2>${j.running ? LABEL[j.mode] + '…' : j.error ? 'Stopped' : 'Done'}</h2>`;
+  if (j.running || !j.result) h += `<div class="bar"><i style="width:${pct}%"></i></div><div class="muted">${j.done} of ${j.total} answers</div>`;
+  if (j.error) h += `<div class="err">${esc(j.error)}</div>`;
+  if (j.result?.answers) {
+    h += j.result.answers.map(a => `<div class="ans"><b>${esc(a.model)}</b>${a.error ? `<div class="err">${esc(a.error)}</div>` :
+      `<div class="txt">${pretty(a.text)}</div><div class="src">${a.sources.slice(0, 6).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join('')}</div>`}</div>`).join('');
+    h += `<div class="row"><span class="muted">Full study: about $${j.result.estimate.toFixed(2)}</span><button class="btn primary" onclick="run('full')">Run full study</button></div>`;
+  }
+  if (j.result?.report) h += `<div class="row"><a class="btn light" style="text-decoration:none" href="${j.result.report}" target="_blank">Open report</a></div><iframe src="${j.result.report}" title="Report"></iframe>`;
+  if (j.log.length) h += `<details class="log"><summary>Log</summary><pre>${esc(j.log.join('\n'))}</pre></details>`;
+  $('out').innerHTML = h + '</div>';
+}
+
+async function refresh() {
+  S = await api('/api/state');
+  showJob(S.job);
+  if (!S.job.running) { clearInterval(polling); polling = null; setButtons(true); changed(); }
+}
+function poll() { if (!polling) polling = setInterval(refresh, 1200); refresh(); }
+
+(async () => {
+  S = await api('/api/state');
+  $('country').innerHTML = Object.entries(S.countries).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
+  $('study').innerHTML = S.studies.map(s => `<option value="${s.slug}">${esc(s.name)}</option>`).join('') + '<option value="">+ New study</option>';
+  load(S.studies[0]);
+  if (S.job.running) poll(); else showJob(S.job);
+})();
+</script>
+</body>
+</html>

@@ -28,6 +28,15 @@ SITES = ["https://www.reddit.com/r/energydrinks", "https://www.healthline.com/nu
          "https://www.walmart.com/energy-drinks", "https://www.bloomnu.com"]
 
 _model_index: dict[str, int] = {}
+GENERIC = ["Northwind", "Brightline", "Summit & Co", "Halcyon", "Kestrel", "Oakmont", "Lumen", "Driftwood",
+           "Pinecrest", "Vantage"]
+
+
+def demo_brands(cfg: dict) -> list[str]:
+    """Realistic names for the energy-drink demo; neutral invented names for any other category."""
+    if "energy" in cfg.get("category", "").lower():
+        return BRANDS
+    return GENERIC + ([cfg["focus_brand"]] if cfg.get("focus_brand") else [])
 
 
 def _pick(rng: random.Random, weights: dict[str, float], k: int) -> list[str]:
@@ -42,9 +51,15 @@ def _pick(rng: random.Random, weights: dict[str, float], k: int) -> list[str]:
 
 def ask(model: str, question: str, cfg: dict) -> dict:
     rng = random.Random()
-    profile = PROFILES[_model_index.setdefault(model, len(_model_index)) % len(PROFILES)]
-    weights = {b: 0.5 for b in BRANDS} | profile["weights"]
-    for word, boost in BOOSTS.items():
+    idx = _model_index.setdefault(model, len(_model_index))
+    brands_all = demo_brands(cfg)
+    if brands_all is BRANDS:
+        profile = PROFILES[idx % len(PROFILES)]
+    else:  # invent a stable "taste" per model so models differ in the demo
+        r = random.Random(f"{model}|{cfg['category']}")
+        profile = {"weights": {b: r.choice([0.5, 1, 3, 6]) for b in brands_all}, "p_none": r.choice([0.1, 0.5])}
+    weights = {b: 0.5 for b in brands_all} | profile["weights"]
+    for word, boost in (BOOSTS.items() if brands_all is BRANDS else []):
         if word in question.lower():
             for b, w in boost.items():
                 weights[b] = weights.get(b, 0) + w

@@ -2,11 +2,17 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 
-def data_dir(mock: bool) -> Path:
-    d = Path("data") / ("mock" if mock else "real")
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "study"
+
+
+def data_dir(cfg: dict, mock: bool) -> Path:
+    """data/<study>/real or data/<study>/mock. Each study, and real vs demo, gets its own folder."""
+    d = Path("data") / slug(cfg["study_name"]) / ("mock" if mock else "real")
     d.mkdir(parents=True, exist_ok=True)
     return d
 

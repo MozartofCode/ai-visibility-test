@@ -33,3 +33,9 @@ def worst_case_guess(model: str, max_output_tokens: int) -> float:
     """Pessimistic cost of one call before we have real data: search results can add
     tens of thousands of input tokens, so assume 30k input, full output, 5 searches."""
     return cost_usd(model, 30_000, max_output_tokens, 5)
+
+
+def typical_guess(model: str) -> float:
+    """Typical cost of one web-search answer, from our real pilot (~14k input tokens incl.
+    search results, ~800 output tokens, 1-2 searches). Used for estimates before any pilot."""
+    return cost_usd(model, 14_000, 800, 1.5)

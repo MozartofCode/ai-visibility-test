@@ -19,6 +19,22 @@ Python 3.9+ works; 3.11+ recommended.
 
 ## Use it
 
+### The easy way: the study builder
+
+```bash
+.venv/bin/python -m aivis app
+```
+
+This opens a page in your browser where you type a category (e.g. coffee), your brand and your questions,
+pick models, runs and a spending limit, and see the estimated cost update live. Then:
+**Try with demo data** (free) → **Test one question** (~$0.10) → **Run study**. The report appears on the page.
+
+The page runs only on your computer (127.0.0.1) and every action that can spend money needs a secret
+token that only that page has. Each study is saved to `studies/<name>.yaml`, its data to `data/<name>/`,
+and its published report to `docs/<name>/` (with `docs/index.html` listing all studies).
+
+### From the command line
+
 Try it free first (fake demo answers, no API calls, opens the report):
 ```bash
 .venv/bin/python -m aivis demo
@@ -30,13 +46,13 @@ Then, for a real study:
 |---|---|---|
 | 1 | `python -m aivis pilot` | 1 real call per model. Shows the answers and the estimated cost of the full run |
 | 2 | `python -m aivis run` | All calls, then brand extraction, then opens the report. Safe to re-run: finished calls are skipped |
-| 3 | `python -m aivis review` | Exports 30 random answers to `data/real/review_sample.csv`. Mark each y/n |
+| 3 | `python -m aivis review` | Exports 30 random answers to `data/<study>/real/review_sample.csv`. Mark each y/n |
 | 4 | `python -m aivis score` | Reads your marks and adds the error rate to the report |
 
 Other commands: `report` (rebuild and open the report), `status` (progress and money spent).
 Edit the study in `config.yaml`; write your commentary in `commentary.html` (the section is hidden while empty).
 
-**Publish:** commit `docs/index.html`, then in GitHub go to Settings → Pages → Deploy from branch → `main` / `docs`.
+**Publish:** commit `docs/`, then in GitHub go to Settings → Pages → Deploy from branch → `main` / `docs`.
 
 ## Cost and safety
 
@@ -62,8 +78,9 @@ config.yaml        the study (edit this)
 aliases.yaml       product names -> one brand
 commentary.html    your words for the report
 aivis/             the code (see WALKTHROUGH.md)
-data/real/         raw.jsonl (every API call), extractions.jsonl, review files
-docs/index.html    the published report
+studies/           one config per study (made by the study builder)
+data/<study>/real/ raw.jsonl (every API call), extractions.jsonl, review files
+docs/<study>/      the published report; docs/index.html lists all studies
 tests/             pytest tests for extraction, metrics and run planning
 ```
 

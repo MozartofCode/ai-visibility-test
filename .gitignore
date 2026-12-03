@@ -6,5 +6,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 # fake data stays local so it can never be mistaken for real results
-data/mock/
+data/*/mock/
 .DS_Store
+.claude/

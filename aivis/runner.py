@@ -40,18 +40,18 @@ def is_account_error(e: Exception) -> bool:
     return status in (401, 402, 403) or "credit balance" in str(e).lower()
 
 
-def total_spent(mock: bool) -> float:
-    d = data_dir(mock)
+def total_spent(cfg: dict, mock: bool) -> float:
+    d = data_dir(cfg, mock)
     # Every file ever written for this study counts, including superseded extraction rounds.
     files = [d / "raw.jsonl"] + sorted(d.glob("extractions*.jsonl"))
     return sum(r.get("cost_usd", 0) for f in files for r in read_jsonl(f))
 
 
 def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
-    path = data_dir(mock) / "raw.jsonl"
+    path = data_dir(cfg, mock) / "raw.jsonl"
     records = read_jsonl(path)
     done = {cid for cid, r in latest_by_call(records).items() if r["status"] == "ok"}
-    spent = total_spent(mock)
+    spent = total_spent(cfg, mock)
     observed: dict[str, float] = {}
     for r in records:
         if r["status"] == "ok":

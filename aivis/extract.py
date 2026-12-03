@@ -147,12 +147,12 @@ def renormalize(ext_latest: dict, raw_latest: dict) -> dict:
 
 # ---------- readers ----------
 
-def mock_reader(text: str) -> dict:
+def mock_reader(text: str, cfg: dict | None = None) -> dict:
     """Rule-based stand-in used in demo mode (free, no API). It understands the demo's phrasing."""
-    from aivis.providers.mock_p import BRANDS
+    from aivis.providers.mock_p import BRANDS, demo_brands
     top = re.search(r"My pick: ([^.*]+)\.", text)
     brands = []
-    for b in BRANDS:
+    for b in (demo_brands(cfg) if cfg else BRANDS):
         if b not in text:
             continue
         stance = ("warned_against" if f"Avoid {b} " in text else
@@ -176,7 +176,7 @@ def llm_reader(text: str, cfg: dict) -> tuple[dict, int, int]:
 # ---------- pipeline commands ----------
 
 def run_extraction(cfg: dict, mock: bool, spent: float) -> None:
-    d = data_dir(mock)
+    d = data_dir(cfg, mock)
     aliases = load_aliases()
     answers = [r for r in latest_by_call(read_jsonl(d / "raw.jsonl")).values() if r["status"] == "ok"]
     done = {cid for cid, r in latest_by_call(read_jsonl(d / "extractions.jsonl")).items() if r["status"] == "ok"}
@@ -192,7 +192,7 @@ def run_extraction(cfg: dict, mock: bool, spent: float) -> None:
                "timestamp": datetime.now(timezone.utc).isoformat()}
         try:
             if mock:
-                proposal, tin, tout = mock_reader(a["answer_text"]), 0, 0
+                proposal, tin, tout = mock_reader(a["answer_text"], cfg), 0, 0
             else:
                 proposal, tin, tout = llm_reader(a["answer_text"], cfg)
             cost = pricing.cost_usd(model, tin, tout, 0)
@@ -210,7 +210,7 @@ REVIEW_COLS = ["call_id", "model", "question", "answer_text", "extracted_brands"
 
 
 def export_sample(cfg: dict, mock: bool, n: int = 30) -> Path:
-    d = data_dir(mock)
+    d = data_dir(cfg, mock)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
     ext = [e for e in renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw).values()
            if e["status"] == "ok"]
@@ -227,9 +227,9 @@ def export_sample(cfg: dict, mock: bool, n: int = 30) -> Path:
     return out
 
 
-def score_sample(mock: bool) -> dict:
+def score_sample(cfg: dict, mock: bool) -> dict:
     """Reads your y/n marks and reports the error rate for each field."""
-    d = data_dir(mock)
+    d = data_dir(cfg, mock)
     rows = list(csv.DictReader((d / "review_sample.csv").open()))
     result = {}
     for col, label in [("brands_correct (y/n)", "brands"), ("top_pick_correct (y/n)", "top_pick")]:

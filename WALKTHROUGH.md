@@ -4,7 +4,7 @@ The tool is a **pipeline of separate stages**. Each stage reads files and writes
 anywhere, open the file, and see exactly what happened.
 
 ```
-config.yaml ─► run ─► data/real/raw.jsonl ─► extract ─► extractions.jsonl ─► metrics ─► docs/index.html
+study config ─► run ─► data/<study>/real/raw.jsonl ─► extract ─► extractions.jsonl ─► metrics ─► docs/<study>/index.html
 ```
 
 ## 1. `config.py`: read the study settings
@@ -66,3 +66,13 @@ Python computes every number for every filter combination and embeds it as JSON 
 page's JavaScript only *chooses* which precomputed table to show and draws simple bars. So all the logic
 is in tested Python, and the page needs no server or internet. Mock reports go to `data/mock/report.html`,
 never to `docs/`.
+
+## 7. `app.py` + `app.html`: the study builder
+A small local web server built only on Python's standard library (`http.server`), so there's no framework to learn.
+- **Only on your machine:** it listens on `127.0.0.1`, which other computers can't reach.
+- **Secret token:** a random token is made at startup and written into the page. Every request that can start
+  work must send it back. Another website open in your browser can't read it, so it can't trigger a run that spends money.
+- **One study per name:** each study gets its own config (`studies/`), data folder and report. Reusing a name for
+  different questions is refused, because saved answers are matched by question number.
+- **Same pipeline:** the page calls the same functions as the command line (`cmd_pilot`, `full_run`), in a
+  background thread, with the same key checks and spending limit. The page polls `/api/state` for progress.

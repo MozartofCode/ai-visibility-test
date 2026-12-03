@@ -13,7 +13,7 @@ from pathlib import Path
 from aivis import metrics
 from aivis.extract import renormalize
 from aivis.runner import total_spent
-from aivis.store import data_dir, latest_by_call, read_jsonl
+from aivis.store import data_dir, latest_by_call, read_jsonl, slug
 
 
 def _views(rows: list[dict], models: list[str], n_q: int) -> dict:
@@ -28,7 +28,7 @@ def _views(rows: list[dict], models: list[str], n_q: int) -> dict:
 
 
 def build_report(cfg: dict, mock: bool) -> Path:
-    d = data_dir(mock)
+    d = data_dir(cfg, mock)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
     ext = renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw)
     rows, excluded = metrics.build_rows(raw, ext)
@@ -45,7 +45,7 @@ def build_report(cfg: dict, mock: bool) -> Path:
                                               "location_applied"]}
                        | {"brands": e.get("brands", []), "top_pick": e.get("top_pick", "—"),
                           "unverified": e.get("unverified", [])})
-    spent = total_spent(mock)  # every call ever made for this study, incl. superseded extraction rounds
+    spent = total_spent(cfg, mock)  # every call ever made for this study, incl. superseded extraction rounds
     data = {
         "meta": {"study": cfg["study_name"], "category": cfg["category"], "focus": cfg["focus_brand"],
                  "location": cfg["location"]["label"], "mock": mock, "models": models,
@@ -71,7 +71,23 @@ def build_report(cfg: dict, mock: bool) -> Path:
     html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}" + (" [DEMO]" if mock else ""))
                 .replace("__COMMENTARY__", commentary)
                 .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
-    out = d / "report.html" if mock else Path("docs") / "index.html"  # mock never goes to docs/
-    out.parent.mkdir(exist_ok=True)
+    # Demo reports stay in data/; only real reports go to docs/ (the GitHub Pages folder).
+    out = d / "report.html" if mock else Path("docs") / slug(cfg["study_name"]) / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+    if not mock:
+        build_index()
+    return out
+
+
+def build_index() -> Path:
+    """docs/index.html: the GitHub Pages home page, listing every published study."""
+    studies = []
+    for page in sorted(Path("docs").glob("*/index.html")):
+        m = re.search(r"<title>(.*?)</title>", page.read_text())
+        studies.append((page.parent.name, m.group(1).replace("AI visibility: ", "") if m else page.parent.name))
+    links = "".join(f'<a href="{s}/"><b>{t}</b><span>{s}</span></a>' for s, t in studies)
+    html = (Path(__file__).parent / "index_template.html").read_text().replace("__LINKS__", links)
+    out = Path("docs") / "index.html"
     out.write_text(html)
     return out
