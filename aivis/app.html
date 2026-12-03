@@ -41,7 +41,8 @@
   .chip.on { border-color:var(--ink); background:var(--ink); color:#fff; }
   .chip:disabled { opacity:.45; cursor:not-allowed; } .chip small { font-weight:500; }
 
-  .go { background:var(--ink); color:#fff; border-radius:22px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .go { display:flex; justify-content:flex-end; }
+  .go .btn { font-size:17px; padding:15px 34px; }
   .go p { margin:0; font-size:18px; font-weight:700; max-width:30ch; }
   .go p span { color:#AEB8CC; font-weight:500; }
   .btns { display:flex; gap:8px; flex-wrap:wrap; }
@@ -102,10 +103,7 @@
     </div>
 
     <div class="go">
-      <p id="summary"></p>
-      <div class="btns">
-        <button class="btn primary" id="runFull">Run study</button>
-      </div>
+      <button class="btn primary" id="runFull">Run study</button>
     </div>
     <div id="progress"></div>
   </div>
@@ -164,8 +162,6 @@ $('study').onchange = () => { load(S.studies.find(s => s.slug === $('study').val
 
 function summary() {
   const q = questions().length, m = picked.size, ok = q && m && $('category').value.trim();
-  $('summary').innerHTML = ok ? `Ask ${q} question${q > 1 ? 's' : ''} to ${m} model${m > 1 ? 's' : ''} <span>· 10 times each</span>`
-                              : `<span>Add a category, a question and a model to start</span>`;
   $('runFull').disabled = !ok || S.job.running;
 }
 
