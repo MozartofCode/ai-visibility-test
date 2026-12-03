@@ -150,7 +150,6 @@
 
   <section id="commentary" hidden>__COMMENTARY__</section>
 
-  <p class="foot" id="foot"></p>
 </div>
 
 <div id="tip" role="tooltip"></div>
@@ -235,11 +234,6 @@ function render() {
     <div class="bar"><i style="width:${pct(d.answers, d.n)}%"></i></div>${num(d.answers, d.n)}</div>`).join('') || '<p style="color:var(--soft)">No websites cited.</p>';
 }
 
-$('foot').textContent = `${M.questions.length} questions, asked ${M.repeats} times each to ${M.models.join(' and ')} with web search on (${M.location}, ${M.first_call.slice(0, 10)}). `
-  + `When an answer doesn't name one winner, the first brand it recommends counts as its top pick. `
-  + (D.excluded.length ? `${D.excluded.length} runs failed and are left out. ` : '')
-  + (D.review ? `Hand check: top pick wrong in ${D.review.top_pick.wrong} of ${D.review.top_pick.reviewed}. ` : '')
-  + `API answers can differ from chat apps, and this is a small sample from one point in time. It measures recommendations, not sales.`;
 
 // Light markdown: **bold**, bullet lines, [text](url) -> text. Highlights the brand you clicked.
 function pretty(text, brand) {
