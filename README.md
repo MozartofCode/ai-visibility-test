@@ -6,6 +6,8 @@ More and more people ask ChatGPT or Claude things like *"What's the best energy 
 
 It's small, transparent and cheap to run. Every answer is saved, every number can be traced back to the answer it came from, and the whole method fits on one page.
 
+**[See a live report →](https://mozartofcode.github.io/ai-visibility-test/energy-drinks-2026-11/)** (energy drinks, 100 real answers)
+
 ![Report](assets/report.jpg)
 
 ---
