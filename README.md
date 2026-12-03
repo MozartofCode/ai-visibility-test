@@ -1,4 +1,4 @@
-# AI Visibility Test
+# AI Shelf: AI Visibility Test
 
 A small, transparent tool that measures **which brands AI models recommend** when asked shopping
 questions. Every call, every raw answer and every number is saved as plain files you can inspect.
@@ -19,15 +19,19 @@ Python 3.9+ works; 3.11+ recommended.
 
 ## Use it
 
-### The easy way: the study builder
+### The easy way: AI Shelf (the local app)
 
 ```bash
 .venv/bin/python -m aivis app
 ```
 
-This opens a page in your browser where you type a category (e.g. coffee), your brand and your questions,
-pick models, runs and a spending limit, and see the estimated cost update live. Then:
-**Try with demo data** (free) → **Test one question** (~$0.10) → **Run study**. The report appears on the page.
+This opens **AI Shelf** in your browser. On the **Questions** tab, type a category (e.g. coffee), your brand
+and your questions, pick models and a spending limit, then choose **Try with demo data** (free),
+**Test one question** or **Run study**. When it finishes, the **Results** tab shows the report.
+
+Fixed for every study, on purpose: each question is asked **10 times per model**, and the search
+location is the **United States**. Studies are named after their category; if you change the questions
+of a study that already has real answers, a new study is created (e.g. `coffee-2`) so results never mix.
 
 The page runs only on your computer (127.0.0.1) and every action that can spend money needs a secret
 token that only that page has. Each study is saved to `studies/<name>.yaml`, its data to `data/<name>/`,
