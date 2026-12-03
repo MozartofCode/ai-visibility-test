@@ -22,3 +22,13 @@ def test_account_error():
     class E(Exception): status_code = 400
     assert is_account_error(E("Your credit balance is too low"))
     assert not is_account_error(E("bad request"))
+
+
+def test_out_of_credit_and_daily_limit_count_as_account_errors():
+    from aivis.runner import is_account_error
+
+    class E(Exception):
+        status_code = 429
+    assert is_account_error(E("Error code: 429 - {'code': 'credit_balance_exhausted', 'type': 'insufficient_quota'}"))
+    assert is_account_error(E("Rate limit reached ... on tokens per day (TPD): Limit 200000"))
+    assert not is_account_error(E("Rate limit reached on requests per minute"))

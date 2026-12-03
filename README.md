@@ -10,6 +10,12 @@ It's small, transparent and cheap to run. Every answer is saved, every number ca
 
 ![Report](assets/report.jpg)
 
+### Watch it run
+
+![AI Shelf demo: setting up a study, running it, and reading the results](assets/demo.gif)
+
+A real run in AI Shelf: category *energy drinks*, brand *Bloom*, five questions, **Run study**, then the results. ([MP4 version](assets/demo.mp4) · [the interactive report from this run](https://mozartofcode.github.io/ai-visibility-test/energy-drinks/))
+
 ---
 
 ## What it does
@@ -75,11 +81,7 @@ Type a category, your brand and your questions, pick the models, and press **Run
 
 ### Cost
 
-A study with 5 questions, 2 models and 10 runs each is **100 answers and costs about $4–5**. Every run stops before it passes the spending cap (`max_spend_usd` in `config.yaml`, $8 by default). Want to try it for free first? Run this for a full report built from fake demo answers:
-
-```bash
-.venv/bin/python -m aivis demo
-```
+A study with 5 questions, 2 models and 10 runs each is **100 answers and costs about $4–5**. Every run stops before it passes the spending cap (`max_spend_usd` in `config.yaml`, $8 by default).
 
 ---
 
@@ -115,7 +117,6 @@ Everything the app does is also available in the terminal:
 | Command | What it does |
 |---|---|
 | `python -m aivis app` | Open the app |
-| `python -m aivis demo` | Free demo report with fake answers |
 | `python -m aivis pilot` | Ask one question once per model and estimate the full cost |
 | `python -m aivis run` | Run the full study, read the brands, and open the report |
 | `python -m aivis review` / `score` | Hand-check 30 answers and record the error rate |
@@ -127,7 +128,7 @@ Everything the app does is also available in the terminal:
 ```
 aivis/
   app.py, app.html      the local app (Python standard library, no web framework)
-  providers/            one small adapter per AI provider, plus the demo provider
+  providers/            one small adapter per AI provider
   runner.py             shuffled, resumable calls with retries and a spending cap
   extract.py            brand reading, text verification, aliases, hand-check export
   metrics.py            every number in the report, as plain tested functions

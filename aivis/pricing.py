@@ -14,7 +14,6 @@ PRICES = {
     "claude-sonnet-5-5":   {"in": 2.00, "out": 10.00, "search": 0.01},
     "claude-haiku-5-5":    {"in": 0.10, "out": 0.50,  "search": 0.01},  # <=100k-token prompts
     "openai/gpt-oss-120b": {"in": 0.15, "out": 0.60,  "search": 0.0},   # search price not published
-    "mock":                {"in": 0.0,  "out": 0.0,   "search": 0.0},
 }
 
 

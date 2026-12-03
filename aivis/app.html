@@ -148,7 +148,6 @@ function load(st) {
   $('focus').value = st?.focus_brand && st.focus_brand !== '—' ? st.focus_brand : '';
   $('questions').innerHTML = ''; (st?.questions?.length ? st.questions : ['', '', '']).forEach(qRow);
   picked = new Set(st?.models || S.models.filter(m => m.has_key).map(m => m.model));
-  view = st?.real_report ? 'real' : 'demo';
   renderModels(); summary(); markResults();
 }
 function renderModels() {
@@ -169,14 +168,14 @@ const form = () => ({ name: current && current.category === $('category').value.
   category: $('category').value, focus_brand: $('focus').value, questions: questions(), models: [...picked] });
 
 async function run(mode) {
-  if (mode !== 'demo' && !confirm('This uses your API credit. Continue?')) return;
+  if (!confirm('This uses your API credit. Continue?')) return;
   try { const r = await api('/api/run', { form: form(), mode }); S.job.running = true; summary(); poll(r.study); }
   catch (err) { $('progress').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
 $('runFull').onclick = () => run('full');
 
 // ---- progress (shown under the Run buttons while working)
-const LABEL = { demo: 'Building demo results', pilot: 'Testing one question', full: 'Running the study' };
+const LABEL = { pilot: 'Testing one question', full: 'Running the study' };
 function renderProgress(j) {
   if (!j.mode || (!j.running && !j.error)) { $('progress').innerHTML = ''; return; }
   const pct = j.total ? Math.round(100 * j.done / j.total) : 0;
@@ -192,18 +191,15 @@ function pretty(text) {
     .replace(/(<li>.*<\/li>\n?)+/g, x => `<ul>${x.replace(/\n/g, '')}</ul>`).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
 }
 function markResults() {
-  const has = current && (current.real_report || current.demo_report);
+  const has = current && current.real_report;
   document.querySelector('[data-tab=results]').innerHTML = 'Results' + (has ? '<span class="n"></span>' : '');
 }
 function renderResults() {
   const j = S.job, st = current;
   let h = '';
-  const kinds = st ? ['real', 'demo'].filter(k => st[k + '_report']) : [];
-  if (kinds.length) {
-    if (!kinds.includes(view)) view = kinds[0];
-    const src = `/report/${st.slug}/${view}?t=${Date.now()}`;
-    h += `<div class="rhead">${kinds.length > 1 ? `<div class="seg">${kinds.map(k => `<button data-v="${k}" class="${k === view ? 'on' : ''}">${k === 'real' ? 'Real results' : 'Demo'}</button>`).join('')}</div>` : `<b>${view === 'real' ? 'Real results' : 'Demo results'}</b>`}
-      <a class="btn light" href="${src}" target="_blank">Open in new tab</a></div><iframe src="${src}" title="Report"></iframe>`;
+  if (st?.real_report) {
+    const src = `/report/${st.slug}/real?t=${Date.now()}`;
+    h += `<div class="rhead"><span></span><a class="btn light" href="${src}" target="_blank">Open in new tab</a></div><iframe src="${src}" title="Report"></iframe>`;
   } else if (!h) {
     h = `<div class="panel empty"><h2 class="wide">No results yet</h2><p>Add your questions and run the study.</p><button class="btn primary" onclick="showTab('ask')">Go to questions</button></div>`;
   }
@@ -226,7 +222,7 @@ async function refresh(select) {
     if (S.job.mode && !S.job.error && lastJobDone !== key) {      // a run just finished: show its results
       lastJobDone = key;
       fillStudies(S.job.study);
-      current = S.studies.find(s => s.slug === S.job.study); view = S.job.mode === 'full' ? 'real' : S.job.mode === 'demo' ? 'demo' : view;
+      current = S.studies.find(s => s.slug === S.job.study); 
       markResults(); summary(); showTab('results'); return;
     }
     summary();

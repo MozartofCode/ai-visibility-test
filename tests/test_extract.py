@@ -1,4 +1,4 @@
-from aivis.extract import NOT_BRAND, canonicalize, find_in_text, mock_reader, verify_and_normalize
+from aivis.extract import NOT_BRAND, canonicalize, find_in_text, verify_and_normalize
 
 ALIASES = {"red bull": "Red Bull", "red bull sugarfree": "Red Bull", "celsius": "Celsius",
            "c4": "C4", "c4 energy": "C4"}
@@ -60,15 +60,6 @@ def test_warning_stance_kept():
     out = verify_and_normalize({"brands": [{"name": "Bang", "stance": "warned_against"}],
                                 "top_pick": "none"}, TEXT, ALIASES)
     assert out["brands"][0]["stance"] == "warned_against"
-
-
-def test_mock_reader():
-    r = mock_reader("[DEMO DATA]\n**My pick: Red Bull.** Good.\n- **Celsius**: ok.\n"
-                    "Avoid Bang if sensitive.\nMonster is also widely available.")
-    assert r["top_pick"] == "Red Bull"
-    assert {"name": "Bang", "stance": "warned_against"} in r["brands"]
-    assert {"name": "Monster", "stance": "mentioned"} in r["brands"]
-    assert {"name": "Celsius", "stance": "recommended"} in r["brands"]
 
 
 def test_not_brands_are_excluded_and_listed():

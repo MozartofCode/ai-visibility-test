@@ -22,7 +22,6 @@ response. That shared shape is why nothing after this step cares which company a
 - **Anthropic:** Claude often writes "Let me search…" before searching, so the answer is the text *after*
   the last search result block. The search count comes from `usage.server_tool_use.web_search_requests`.
 - **Groq:** no location or source list is documented, so `location_applied` is `False`, and the report shows it.
-- **Mock:** fake brands, $0. Every answer starts with `[MOCK DATA]`.
 - SDK auto-retries are turned off (`max_retries=0`) so every retry is ours and is counted.
 
 ## 3. `runner.py`: run the calls safely
@@ -64,8 +63,7 @@ All pure functions on a list of "rows" (one per valid answer):
 ## 6. `report.py` + `template.html`: the page
 Python computes every number for every filter combination and embeds it as JSON in one HTML file. The
 page's JavaScript only *chooses* which precomputed table to show and draws simple bars. So all the logic
-is in tested Python, and the page needs no server or internet. Mock reports go to `data/mock/report.html`,
-never to `docs/`.
+is in tested Python, and the page needs no server or internet. Reports go to `docs/<study>/index.html`, ready for GitHub Pages.
 
 ## 7. `app.py` + `app.html`: AI Shelf, the local app
 A small local web server built only on Python's standard library (`http.server`), so there's no framework to learn.

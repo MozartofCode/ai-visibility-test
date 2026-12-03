@@ -1,4 +1,4 @@
-"""Append-only JSONL storage. Real and mock data live in different folders."""
+"""Append-only JSONL storage, one folder per study."""
 from __future__ import annotations
 
 import json
@@ -10,9 +10,9 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "study"
 
 
-def data_dir(cfg: dict, mock: bool) -> Path:
-    """data/<study>/real or data/<study>/mock. Each study, and real vs demo, gets its own folder."""
-    d = Path("data") / slug(cfg["study_name"]) / ("mock" if mock else "real")
+def data_dir(cfg: dict) -> Path:
+    """data/<study>/real: every study keeps its answers in its own folder."""
+    d = Path("data") / slug(cfg["study_name"]) / "real"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

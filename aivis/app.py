@@ -53,9 +53,9 @@ def study_summary(path: Path) -> dict:
     s = slug(cfg["study_name"])
     return {"name": cfg["study_name"], "slug": s, "category": cfg["category"], "focus_brand": cfg["focus_brand"],
             "questions": cfg["questions"], "max_spend_usd": cfg["max_spend_usd"], "models": [m["model"] for m in cfg["active_models"]],
-            "spent": round(total_spent(cfg, False), 2),
+            "spent": round(total_spent(cfg), 2),
             "real_report": (Path("docs") / s / "index.html").exists(),
-            "demo_report": (data_dir(cfg, True) / "report.html").exists()}
+}
 
 
 def form_to_cfg(form: dict) -> dict:
@@ -115,17 +115,12 @@ class _Log(io.TextIOBase):
 def _work(cfg: dict, mode: str) -> None:
     with contextlib.redirect_stdout(_Log()):
         try:
-            if mode == "demo":
-                shutil.rmtree(data_dir(cfg, True), ignore_errors=True)
-                full_run(cfg, mock=True, open_it=False)
-                JOB["result"] = {"report": f"/report/{cfg['study_name']}/demo"}
+            check_keys(cfg)
+            if mode == "pilot":
+                JOB["result"] = cmd_pilot(cfg)
             else:
-                check_keys(cfg)
-                if mode == "pilot":
-                    JOB["result"] = cmd_pilot(cfg, False)
-                else:
-                    full_run(cfg, mock=False, open_it=False)
-                    JOB["result"] = {"report": f"/report/{cfg['study_name']}/real"}
+                full_run(cfg, open_it=False)
+                JOB["result"] = {"report": f"/report/{cfg['study_name']}/real"}
         except (SystemExit, Exception) as e:  # noqa: BLE001 — shown to the user
             JOB["error"] = str(e) or type(e).__name__
         finally:
@@ -136,9 +131,8 @@ def progress() -> dict:
     if not JOB["study"]:
         return {"done": 0, "total": 0}
     cfg = load_config(str(STUDIES / f"{JOB['study']}.yaml"))
-    mock = JOB["mode"] == "demo"
     calls = plan_calls(cfg, question_idx=[0], repeats=1) if JOB["mode"] == "pilot" else plan_calls(cfg)
-    latest = latest_by_call(read_jsonl(data_dir(cfg, mock) / "raw.jsonl"))
+    latest = latest_by_call(read_jsonl(data_dir(cfg) / "raw.jsonl"))
     done = sum(1 for c in calls if c["call_id"] in latest)
     return {"done": done, "total": len(calls)}
 
@@ -174,7 +168,7 @@ class Handler(BaseHTTPRequestHandler):
             cfg_path = STUDIES / f"{slug(study)}.yaml"
             if cfg_path.exists():
                 cfg = load_config(str(cfg_path))
-                f = data_dir(cfg, True) / "report.html" if mode == "demo" else Path("docs") / slug(study) / "index.html"
+                f = Path("docs") / slug(study) / "index.html"
                 if f.exists():
                     return self._send(f.read_bytes(), ctype="text/html")
         self._send({"error": "not found"}, 404)
@@ -189,7 +183,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send({"error": str(e)}, 400)
         if self.path == "/api/run":
             mode = body.get("mode")
-            if mode not in ("demo", "pilot", "full"):
+            if mode not in ("pilot", "full"):
                 return self._send({"error": "unknown mode"}, 400)
             with LOCK:
                 if JOB["running"]:

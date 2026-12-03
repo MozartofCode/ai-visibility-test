@@ -1,7 +1,7 @@
 """Turn each answer into structured data: brands in order, stance, and top pick.
 
 Two parts, kept separate on purpose:
-  1. A reader (an LLM, or a rule-based reader in mock mode) proposes brands + stance + top pick.
+  1. A reader (a small LLM) proposes brands + stance + top pick.
   2. Plain code checks the proposal: every brand must appear in the answer text, names are
      mapped through aliases.yaml, and order is taken from the text itself, not from the LLM.
 """
@@ -147,20 +147,6 @@ def renormalize(ext_latest: dict, raw_latest: dict) -> dict:
 
 # ---------- readers ----------
 
-def mock_reader(text: str, cfg: dict | None = None) -> dict:
-    """Rule-based stand-in used in demo mode (free, no API). It understands the demo's phrasing."""
-    from aivis.providers.mock_p import BRANDS, demo_brands
-    top = re.search(r"My pick: ([^.*]+)\.", text)
-    brands = []
-    for b in (demo_brands(cfg) if cfg else BRANDS):
-        if b not in text:
-            continue
-        stance = ("warned_against" if f"Avoid {b} " in text else
-                  "mentioned" if f"{b} is also widely available" in text else "recommended")
-        brands.append({"name": b, "stance": stance})
-    return {"brands": brands, "top_pick": top.group(1) if top else "none"}
-
-
 def llm_reader(text: str, cfg: dict) -> tuple[dict, int, int]:
     from anthropic import Anthropic
     client = Anthropic(max_retries=2)
@@ -175,12 +161,12 @@ def llm_reader(text: str, cfg: dict) -> tuple[dict, int, int]:
 
 # ---------- pipeline commands ----------
 
-def run_extraction(cfg: dict, mock: bool, spent: float) -> None:
-    d = data_dir(cfg, mock)
+def run_extraction(cfg: dict, spent: float) -> None:
+    d = data_dir(cfg)
     aliases = load_aliases()
     answers = [r for r in latest_by_call(read_jsonl(d / "raw.jsonl")).values() if r["status"] == "ok"]
     done = {cid for cid, r in latest_by_call(read_jsonl(d / "extractions.jsonl")).items() if r["status"] == "ok"}
-    model = "mock" if mock else cfg["extractor"]["model"]
+    model = cfg["extractor"]["model"]
     todo = [a for a in answers if a["call_id"] not in done]
     print(f"{len(answers) - len(todo)} already extracted, {len(todo)} to go.")
     for a in todo:
@@ -191,10 +177,7 @@ def run_extraction(cfg: dict, mock: bool, spent: float) -> None:
         rec = {"call_id": a["call_id"], "extractor": model,
                "timestamp": datetime.now(timezone.utc).isoformat()}
         try:
-            if mock:
-                proposal, tin, tout = mock_reader(a["answer_text"], cfg), 0, 0
-            else:
-                proposal, tin, tout = llm_reader(a["answer_text"], cfg)
+            proposal, tin, tout = llm_reader(a["answer_text"], cfg)
             cost = pricing.cost_usd(model, tin, tout, 0)
             spent += cost
             rec.update(status="ok", error=None, cost_usd=round(cost, 6), proposal=proposal,
@@ -209,8 +192,8 @@ REVIEW_COLS = ["call_id", "model", "question", "answer_text", "extracted_brands"
                "brands_correct (y/n)", "top_pick_correct (y/n)", "your_correction_notes"]
 
 
-def export_sample(cfg: dict, mock: bool, n: int = 30) -> Path:
-    d = data_dir(cfg, mock)
+def export_sample(cfg: dict, n: int = 30) -> Path:
+    d = data_dir(cfg)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
     ext = [e for e in renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw).values()
            if e["status"] == "ok"]
@@ -227,9 +210,9 @@ def export_sample(cfg: dict, mock: bool, n: int = 30) -> Path:
     return out
 
 
-def score_sample(cfg: dict, mock: bool) -> dict:
+def score_sample(cfg: dict) -> dict:
     """Reads your y/n marks and reports the error rate for each field."""
-    d = data_dir(cfg, mock)
+    d = data_dir(cfg)
     rows = list(csv.DictReader((d / "review_sample.csv").open()))
     result = {}
     for col, label in [("brands_correct (y/n)", "brands"), ("top_pick_correct (y/n)", "top_pick")]:

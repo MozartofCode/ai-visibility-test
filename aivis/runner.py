@@ -37,21 +37,23 @@ def is_retryable(e: Exception) -> bool:
 def is_account_error(e: Exception) -> bool:
     """No credit / bad key / no access: every later call to this provider would fail too."""
     status = getattr(e, "status_code", None)
-    return status in (401, 402, 403) or "credit balance" in str(e).lower()
+    msg = str(e).lower()
+    signs = ("credit balance", "credit_balance", "insufficient_quota", "no credits", "tokens per day")
+    return status in (401, 402, 403) or any(s in msg for s in signs)
 
 
-def total_spent(cfg: dict, mock: bool) -> float:
-    d = data_dir(cfg, mock)
+def total_spent(cfg: dict) -> float:
+    d = data_dir(cfg)
     # Every file ever written for this study counts, including superseded extraction rounds.
     files = [d / "raw.jsonl"] + sorted(d.glob("extractions*.jsonl"))
     return sum(r.get("cost_usd", 0) for f in files for r in read_jsonl(f))
 
 
-def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
-    path = data_dir(cfg, mock) / "raw.jsonl"
+def run_calls(cfg: dict, calls: list[dict]) -> dict:
+    path = data_dir(cfg) / "raw.jsonl"
     records = read_jsonl(path)
     done = {cid for cid, r in latest_by_call(records).items() if r["status"] == "ok"}
-    spent = total_spent(cfg, mock)
+    spent = total_spent(cfg)
     observed: dict[str, float] = {}
     for r in records:
         if r["status"] == "ok":
@@ -66,7 +68,7 @@ def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
         m = c["model_cfg"]
         if m["provider"] in blocked:
             continue
-        price_model = "mock" if mock else m["model"]
+        price_model = m["model"]
         # Budget guard: biggest cost seen so far for this model x1.5, or a pessimistic guess.
         est = observed[m["model"]] * 1.5 if m["model"] in observed else pricing.worst_case_guess(
             price_model, cfg["max_output_tokens"])
@@ -76,7 +78,7 @@ def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
             stats["stopped_for_budget"] = True
             break
 
-        provider = get_provider("mock" if mock else m["provider"])
+        provider = get_provider(m["provider"])
         result, error, attempts = None, None, 0
         while attempts <= cfg["max_retries"]:
             attempts += 1
@@ -89,12 +91,13 @@ def run_calls(cfg: dict, calls: list[dict], mock: bool) -> dict:
                     blocked.add(m["provider"])
                     stats["skipped_providers"].append(m["provider"])
                     print(f"ACCOUNT ERROR for {m['provider']} — skipping its remaining calls. Fix billing/key and re-run.")
+                    break
                 if not is_retryable(e) or attempts > cfg["max_retries"]:
                     break
                 time.sleep(2 ** attempts)  # 2s, 4s, 8s ...
 
         rec = {
-            "call_id": c["call_id"], "mode": "mock" if mock else "real",
+            "call_id": c["call_id"], "mode": "real",
             "provider": m["provider"], "model_requested": m["model"],
             "q_index": c["q_index"], "question": c["question"], "repeat": c["repeat"],
             "timestamp": datetime.now(timezone.utc).isoformat(),

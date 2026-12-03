@@ -22,10 +22,13 @@ def ask(model: str, question: str, cfg: dict) -> dict:
         messages=[{"role": "user", "content": question}],
         tools=[{"type": "browser_search"}],
         max_completion_tokens=cfg["max_output_tokens"],
+        reasoning_effort="low",  # Groq's advice: keeps browsing (and input tokens) down
     )
     m = resp.choices[0].message
     tools = getattr(m, "executed_tools", None) or []
-    sources = [{"url": u, "title": ""} for t in tools for u in URL_RE.findall(str(getattr(t, "output", "")))]
+    urls = [u for t in tools for u in URL_RE.findall(str(getattr(t, "output", "")))]
+    # Skip the search engine's own query URLs (exa.ai/search?q=...): they're searches, not sources.
+    sources = [{"url": u, "title": ""} for u in urls if "exa.ai/search" not in u]
     return {
         "answer_text": m.content or "",
         "sources": dedupe(sources),

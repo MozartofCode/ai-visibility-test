@@ -27,8 +27,8 @@ def _views(rows: list[dict], models: list[str], n_q: int) -> dict:
     return views
 
 
-def build_report(cfg: dict, mock: bool) -> Path:
-    d = data_dir(cfg, mock)
+def build_report(cfg: dict) -> Path:
+    d = data_dir(cfg)
     raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
     ext = renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw)
     rows, excluded = metrics.build_rows(raw, ext)
@@ -45,10 +45,12 @@ def build_report(cfg: dict, mock: bool) -> Path:
                                               "location_applied"]}
                        | {"brands": e.get("brands", []), "top_pick": e.get("top_pick", "—"),
                           "unverified": e.get("unverified", [])})
-    spent = total_spent(cfg, mock)  # every call ever made for this study, incl. superseded extraction rounds
+    # A model that gave no answers (e.g. out of credit) gets no empty column in the report.
+    models = [m for m in models if any(x["model_requested"] == m for x in answers)]
+    spent = total_spent(cfg)  # every call ever made for this study, incl. superseded extraction rounds
     data = {
         "meta": {"study": cfg["study_name"], "category": cfg["category"], "focus": cfg["focus_brand"],
-                 "location": cfg["location"]["label"], "mock": mock, "models": models,
+                 "location": cfg["location"]["label"], "models": models,
                  "questions": cfg["questions"], "repeats": cfg["repeats"],
                  "planned": len(models) * len(cfg["questions"]) * cfg["repeats"],
                  "valid": len(rows), "extractor": cfg["extractor"]["model"], "spent": round(spent, 4),
@@ -68,15 +70,13 @@ def build_report(cfg: dict, mock: bool) -> Path:
     if commentary:  # the section only appears once you've written something
         commentary = f'<div class="commentary"><h2 class="wide">Commentary</h2>{commentary}</div>'
     html = (Path(__file__).parent / "template.html").read_text()
-    html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}" + (" [DEMO]" if mock else ""))
+    html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}")
                 .replace("__COMMENTARY__", commentary)
                 .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
-    # Demo reports stay in data/; only real reports go to docs/ (the GitHub Pages folder).
-    out = d / "report.html" if mock else Path("docs") / slug(cfg["study_name"]) / "index.html"
+    out = Path("docs") / slug(cfg["study_name"]) / "index.html"  # docs/ is the GitHub Pages folder
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
-    if not mock:
-        build_index()
+    build_index()
     return out
 
 

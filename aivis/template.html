@@ -14,7 +14,6 @@
   .wide { font-stretch:125%; font-variation-settings:"wdth" 125; }
   .wrap { max-width:940px; margin:0 auto; padding:56px 24px 64px; }
   [hidden] { display:none !important; }
-  .demo { display:inline-block; background:#FFE3D6; color:#9A3412; font-size:13px; font-weight:600; padding:4px 12px; border-radius:99px; margin-bottom:18px; }
   h1 { font-size:clamp(28px, 4.6vw, 46px); line-height:1.05; font-weight:850; letter-spacing:-.02em; margin:0 0 28px; max-width:20ch; }
   h2 { font-size:20px; font-weight:800; margin:0 0 18px; letter-spacing:-.01em; }
   section { margin-top:56px; }
@@ -116,7 +115,6 @@
 </head>
 <body>
 <div class="wrap">
-  <div id="demo" class="demo" hidden>Demo data</div>
   <h1 class="wide" id="title"></h1>
 
   <div class="filters">
@@ -177,7 +175,6 @@ const SHORT = (() => {
 })();
 
 let showAll = false, bmKey = 'mentioned';
-$('demo').hidden = !M.mock;
 $('title').textContent = `Which ${M.category} brands do AI models recommend?`;
 $('fModel').innerHTML = '<option value="all">All models</option>' + M.models.map(mm => `<option>${esc(mm)}</option>`).join('');
 $('fQuestion').innerHTML = '<option value="all">All questions</option>' + M.questions.map((q, i) => `<option value="${i}">${esc(q)}</option>`).join('');
@@ -241,6 +238,7 @@ function pretty(text, brand) {
   let h = esc(text.replace(/^\[DEMO DATA\]\s*/, ''))
     .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1')
     .replace(/\(\s*\)/g, '')
+    .replace(/【[^】]*】/g, '')
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   h = h.split('\n').map(l => /^\s*[-•]\s+/.test(l) ? `<li>${l.replace(/^\s*[-•]\s+/, '')}</li>` : l).join('\n')
        .replace(/(<li>.*<\/li>\n?)+/g, x => `<ul>${x.replace(/\n/g, '')}</ul>`).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');

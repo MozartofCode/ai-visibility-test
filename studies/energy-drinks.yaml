@@ -1,0 +1,30 @@
+study_name: energy-drinks
+category: energy drinks
+focus_brand: Bloom
+location:
+  country: US
+  label: United States
+repeats: 10
+max_spend_usd: 8.0
+max_retries: 3
+max_output_tokens: 4000
+seed: 42
+questions:
+- What's the best energy drink with low sugar?
+- What's the best energy drink for studying?
+- What's the best energy drink before the gym?
+- What's the best energy drink on a budget?
+- What's the best energy drink right now?
+models:
+- provider: openai
+  model: gpt-6.2-sol
+  enabled: true
+- provider: anthropic
+  model: claude-sonnet-5-5
+  enabled: true
+- provider: groq
+  model: openai/gpt-oss-120b
+  enabled: true
+extractor:
+  provider: anthropic
+  model: claude-haiku-5-5

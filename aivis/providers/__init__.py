@@ -15,8 +15,6 @@ def get_provider(name: str):
         from aivis.providers import anthropic_p as p
     elif name == "groq":
         from aivis.providers import groq_p as p
-    elif name == "mock":
-        from aivis.providers import mock_p as p
     else:
         raise SystemExit(f"Unknown provider: {name}")
     return p
