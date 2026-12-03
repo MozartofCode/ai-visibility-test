@@ -1,95 +1,143 @@
-# AI Shelf: AI Visibility Test
+# AI Shelf
 
-A small, transparent tool that measures **which brands AI models recommend** when asked shopping
-questions. Every call, every raw answer and every number is saved as plain files you can inspect.
-First study: energy drinks. The category, questions and brand are set in `config.yaml`, not in the code.
+**See which brands AI models recommend when people ask them shopping questions.**
 
-**What it reports:** how often each brand is mentioned, recommended, warned against and named top pick
-(as counts, e.g. "6 of 10"), how consistent each model is across repeats, how much models agree with each
-other, which websites they cite, and which runs failed. It deliberately has **no single "visibility score"**.
+More and more people ask ChatGPT or Claude things like *"What's the best energy drink for studying?"* instead of searching Google. The brands that come up in those answers are the new shelf space. AI Shelf measures that shelf: it asks AI models your questions, many times, with web search on, and shows which brands they mention, recommend and pick as #1.
 
-## Setup
+It's small, transparent and cheap to run. Every answer is saved, every number can be traced back to the answer it came from, and the whole method fits on one page.
+
+![Report](assets/report.jpg)
+
+---
+
+## What it does
+
+1. **You set up a study:** a category (e.g. *coffee*), your brand, and a few shopper questions.
+2. **It asks each AI model each question 10 times.** Every call is a fresh conversation with web search on, from the United States. The question is sent exactly as written, and your brand is never mentioned to the models.
+3. **It reads every answer** and records the brands in the order they appear, whether each one was recommended or only mentioned, and the top pick.
+4. **It builds a one-page report:** the most mentioned brand, the most frequent top pick, a ranked brand chart, a side-by-side comparison of models, each model's top pick per question, and the websites the models cited. Click any brand to read the exact answers behind its number.
+
+There's no single "visibility score". The report shows plain counts, like *36/50*, so nothing is hidden behind a formula.
+
+## Who it's for
+
+- **Brand and marketing teams** who want to know whether AI assistants recommend them, and who they lose to.
+- **Analysts and researchers** who want a repeatable, inspectable way to study AI recommendations.
+- **Anyone curious** how consistent AI answers are when you ask the same question again.
+
+---
+
+## Quick start
+
+You need **Python 3.9+** and API keys for the models you want to test.
+
+**1. Download the project**
+
+```bash
+git clone https://github.com/MozartofCode/ai-visibility-test.git
+cd ai-visibility-test
+```
+
+**2. Install**
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env    # then add your keys; .env is gitignored
 ```
-Python 3.9+ works; 3.11+ recommended.
 
-## Use it
+**3. Add your API keys**
 
-### The easy way: AI Shelf (the local app)
+```bash
+cp .env.example .env
+```
+
+Open `.env` and paste your keys. You only need keys for the models you'll use:
+
+| Key | Get it from |
+|---|---|
+| `OPENAI_API_KEY` | platform.openai.com → API keys |
+| `ANTHROPIC_API_KEY` | console.anthropic.com → API Keys (also used to read the answers) |
+| `GROQ_API_KEY` | console.groq.com → API Keys (optional) |
+
+`.env` is ignored by git, so your keys are never committed.
+
+**4. Open the app**
 
 ```bash
 .venv/bin/python -m aivis app
 ```
 
-This opens **AI Shelf** in your browser. On the **Questions** tab, type a category (e.g. coffee), your brand
-and your questions, pick models, then press **Run study**. When it finishes, the **Results** tab shows the report.
+![App](assets/app.jpg)
 
-Fixed for every study, on purpose: each question is asked **10 times per model**, and the search
-location is the **United States**. The spending cap is `max_spend_usd` in `config.yaml` (not shown on the page); the free demo and the one-question test are still available from the command line (`demo`, `pilot`). Studies are named after their category; if you change the questions
-of a study that already has real answers, a new study is created (e.g. `coffee-2`) so results never mix.
+Type a category, your brand and your questions, pick the models, and press **Run study**. When it's done, the **Results** tab shows your report.
 
-The page runs only on your computer (127.0.0.1) and every action that can spend money needs a secret
-token that only that page has. Each study is saved to `studies/<name>.yaml`, its data to `data/<name>/`,
-and its published report to `docs/<name>/` (with `docs/index.html` listing all studies).
+### Cost
 
-### From the command line
+A study with 5 questions, 2 models and 10 runs each is **100 answers and costs about $4–5**. Every run stops before it passes the spending cap (`max_spend_usd` in `config.yaml`, $8 by default). Want to try it for free first? Run this for a full report built from fake demo answers:
 
-Try it free first (fake demo answers, no API calls, opens the report):
 ```bash
 .venv/bin/python -m aivis demo
 ```
 
-Then, for a real study:
+---
 
-| Step | Command | What happens |
-|---|---|---|
-| 1 | `python -m aivis pilot` | 1 real call per model. Shows the answers and the estimated cost of the full run |
-| 2 | `python -m aivis run` | All calls, then brand extraction, then opens the report. Safe to re-run: finished calls are skipped |
-| 3 | `python -m aivis review` | Exports 30 random answers to `data/<study>/real/review_sample.csv`. Mark each y/n |
-| 4 | `python -m aivis score` | Reads your marks and adds the error rate to the report |
-
-Other commands: `report` (rebuild and open the report), `status` (progress and money spent).
-Edit the study in `config.yaml`; write your commentary in `commentary.html` (the section is hidden while empty).
-
-**Publish:** commit `docs/`, then in GitHub go to Settings → Pages → Deploy from branch → `main` / `docs`.
-
-## Cost and safety
-
-- `max_spend_usd` in `config.yaml` is a hard limit. Before each call the runner checks money already spent
-  plus a cautious estimate of the next call, and stops if that would exceed the limit. Spend counts every
-  call ever saved for this study, across runs.
-- Prices are in `aivis/pricing.py`, copied from the official pricing pages (dated). An unknown model is an error.
-- Keys are read from `.env` by the SDKs and never printed or saved.
-
-## Models (checked against the official docs on 2026-11-29)
-
-| Provider | Model | Web search |
-|---|---|---|
-| OpenAI | `gpt-6.2-sol` | Responses API `web_search` tool, location = US |
-| Anthropic | `claude-sonnet-5-5` | `web_search_20250305` server tool, location = US, max 5 searches |
-| Groq (off, TODO) | `openai/gpt-oss-120b` | `browser_search` tool; no location setting. Groq's Llama models have no built-in search, and Groq Compound was shut down in Sept 2026 |
-| Extractor | `claude-haiku-5-5` | — |
-
-## Files
+## How it works
 
 ```
-config.yaml        the study (edit this)
-aliases.yaml       product names -> one brand
-commentary.html    your words for the report
-aivis/             the code (see WALKTHROUGH.md)
-studies/           one config per study (made by the study builder)
-data/<study>/real/ raw.jsonl (every API call), extractions.jsonl, review files
-docs/<study>/      the published report; docs/index.html lists all studies
-tests/             pytest tests for extraction, metrics and run planning
+your questions ─► ask each model 10× ─► save every raw answer ─► read brands ─► check against the text ─► report
 ```
 
-Run the tests: `.venv/bin/python -m pytest -q`
+- **Fair questions.** Each call is a new conversation with no system prompt, so the model sees only the question. The run order is shuffled so no model or question gets a lucky time slot.
+- **Nothing is lost.** Every answer is saved with its model version, timestamp, sources, token use and cost. If a run stops, starting it again picks up where it left off without repeating or overwriting a finished call.
+- **Brand reading you can check.** A small, inexpensive model reads each answer and lists the brands. Plain code then verifies every brand actually appears in the text, merges product names into one brand (`aliases.yaml`), and takes the order from the text itself.
+- **Top pick.** If an answer names a winner, that's the top pick. If it lists options without one, the first brand it recommends counts as the top pick.
+- **Hand check.** `python -m aivis review` exports 30 random answers to a spreadsheet. Mark each one right or wrong, run `python -m aivis score`, and the error rate is recorded with your study.
 
 ## Limitations
 
-API results can differ from consumer chat apps. This is one point in time. The sample is small. It measures
-recommendations, not purchases or causes. Groq's search tool doesn't support location or return a source list.
+- API answers can differ from what people see in the ChatGPT or Claude apps, which use their own settings and personalization.
+- This is a snapshot: models and search results change over time.
+- The sample is small, so a difference of one or two counts can be noise.
+- It measures what AI recommends, not what people buy, and not *why* a model recommends a brand.
+
+---
+
+## Publish your report
+
+Real reports are saved to `docs/<study>/index.html`, and `docs/index.html` lists all your studies. To put them online for free, push to GitHub, then go to **Settings → Pages → Deploy from a branch → `main` / `docs`**.
+
+## Command line
+
+Everything the app does is also available in the terminal:
+
+| Command | What it does |
+|---|---|
+| `python -m aivis app` | Open the app |
+| `python -m aivis demo` | Free demo report with fake answers |
+| `python -m aivis pilot` | Ask one question once per model and estimate the full cost |
+| `python -m aivis run` | Run the full study, read the brands, and open the report |
+| `python -m aivis review` / `score` | Hand-check 30 answers and record the error rate |
+| `python -m aivis report` | Rebuild the report |
+| `python -m aivis status` | Progress and money spent |
+
+## Project structure
+
+```
+aivis/
+  app.py, app.html      the local app (Python standard library, no web framework)
+  providers/            one small adapter per AI provider, plus the demo provider
+  runner.py             shuffled, resumable calls with retries and a spending cap
+  extract.py            brand reading, text verification, aliases, hand-check export
+  metrics.py            every number in the report, as plain tested functions
+  report.py             builds the one-page HTML report
+studies/                one settings file per study
+data/<study>/           every raw answer and extraction, as plain JSON lines
+docs/                   published reports (GitHub Pages)
+tests/                  tests for extraction, metrics, run planning and the app
+```
+
+Run the tests with `.venv/bin/python -m pytest -q`. For a plain-language tour of the code, see [WALKTHROUGH.md](WALKTHROUGH.md).
+
+## Built with
+
+Python · OpenAI, Anthropic and Groq APIs with built-in web search · vanilla HTML, CSS and JavaScript · pytest
