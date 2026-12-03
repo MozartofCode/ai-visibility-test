@@ -39,12 +39,21 @@ def test_duplicates_merge_with_strongest_stance():
     assert out["brands"] == [{"brand": "Red Bull", "as_written": "Red Bull", "stance": "recommended"}]
 
 
-def test_top_pick_none_and_hallucinated_top_pick():
-    assert verify_and_normalize({"brands": [], "top_pick": "None"}, TEXT, ALIASES)["top_pick"] == "none"
+def test_top_pick_falls_back_to_first_recommended_brand():
+    proposal = {"brands": [{"name": "Bang", "stance": "warned_against"},
+                           {"name": "Red Bull", "stance": "recommended"},
+                           {"name": "Celsius", "stance": "recommended"}], "top_pick": "None"}
+    out = verify_and_normalize(proposal, TEXT, ALIASES)
+    # Celsius appears first in TEXT, Bang is a warning so it can't be the pick
+    assert out["top_pick"] == "Celsius" and out["top_pick_basis"] == "first recommended"
+    assert verify_and_normalize({"brands": [], "top_pick": "none"}, TEXT, ALIASES)["top_pick"] == "none"
+
+
+def test_stated_and_hallucinated_top_pick():
     out = verify_and_normalize({"brands": [], "top_pick": "Monster"}, TEXT, ALIASES)
     assert out["top_pick"] == "none" and "not found" in out["top_pick_note"]
     out = verify_and_normalize({"brands": [], "top_pick": "Celsius Sparkling Orange"}, TEXT, ALIASES)
-    assert out["top_pick"] == "Celsius"
+    assert out["top_pick"] == "Celsius" and out["top_pick_basis"] == "stated"
 
 
 def test_warning_stance_kept():
@@ -69,4 +78,4 @@ def test_not_brands_are_excluded_and_listed():
                                            {"name": "Celsius", "stance": "recommended"}],
                                 "top_pick": "Garage Gym Reviews"}, text, aliases)
     assert [b["brand"] for b in out["brands"]] == ["Celsius"]
-    assert out["excluded"] == ["Garage Gym Reviews"] and out["top_pick"] == "none"
+    assert out["excluded"] == ["Garage Gym Reviews"] and out["top_pick"] == "Celsius"

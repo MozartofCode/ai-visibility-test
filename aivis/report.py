@@ -66,7 +66,7 @@ def build_report(cfg: dict, mock: bool) -> Path:
     commentary = Path("commentary.html").read_text() if Path("commentary.html").exists() else ""
     commentary = re.sub(r"<!--.*?-->", "", commentary, flags=re.S).strip()
     if commentary:  # the section only appears once you've written something
-        commentary = f'<section class="card commentary"><h2>Commentary</h2>{commentary}</section>'
+        commentary = f'<div class="commentary"><h2 class="wide">Commentary</h2>{commentary}</div>'
     html = (Path(__file__).parent / "template.html").read_text()
     html = (html.replace("__TITLE__", f"AI visibility: {cfg['category']}" + (" [DEMO]" if mock else ""))
                 .replace("__COMMENTARY__", commentary)

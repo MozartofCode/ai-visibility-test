@@ -123,8 +123,14 @@ def verify_and_normalize(proposal: dict, text: str, aliases: dict[str, str]) -> 
         top = canonicalize(top, aliases)
         if top == NOT_BRAND:
             top_note, top = "top pick is on the _not_brands list", "none"
-    return {"brands": brands, "top_pick": top, "unverified": unverified, "excluded": excluded,
-            "top_pick_note": top_note}
+    # If the answer names no single winner, its top pick is the FIRST brand it recommends
+    # (answers list their strongest option first). The basis is saved so the rule stays visible.
+    basis = "stated"
+    if top == "none":
+        first = next((b["brand"] for b in brands if b["stance"] == "recommended"), None)
+        top, basis = (first, "first recommended") if first else ("none", None)
+    return {"brands": brands, "top_pick": top, "top_pick_basis": basis, "unverified": unverified,
+            "excluded": excluded, "top_pick_note": top_note}
 
 
 def renormalize(ext_latest: dict, raw_latest: dict) -> dict:

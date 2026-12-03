@@ -4,92 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16181b; --muted:#6b727b; --line:#e7e9ec; --bg:#f6f7f9; --card:#fff; --track:#f0f2f4;
-          --top:#127a72; --rec:#9fd3cc; --warn:#e0727a; --men:#cdd2d8; --focus:#d9661a; }
+  :root { --bg:#F4F6F9; --ink:#14213D; --soft:#5E6B82; --line:#E2E7EE; --white:#fff;
+          --top:#2F5BFF; --rec:#C5D2FF; --men:#DDE2EA; --track:#EBEEF3; --m2:#FF7A3D; }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  .wrap { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
-  h1 { font-size:30px; line-height:1.2; margin:0 0 20px; letter-spacing:-.02em; }
-  h2 { font-size:17px; margin:0; }
-  .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
-  .sub { color:var(--muted); font-size:13px; margin-top:2px; }
-  .demo { background:#b3323a; color:#fff; font-size:13px; font-weight:600; text-align:center; padding:6px; border-radius:8px; margin-bottom:20px; }
-  .filters { position:sticky; top:0; z-index:5; display:flex; gap:10px; flex-wrap:wrap; background:var(--bg); padding:10px 0 14px; }
-  select { font:inherit; padding:8px 34px 8px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; max-width:100%;
-           appearance:none; background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);
-           background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%; background-size:5px 5px; background-repeat:no-repeat; cursor:pointer; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Archivo", system-ui, -apple-system, sans-serif; }
+  .wide { font-stretch:125%; font-variation-settings:"wdth" 125; }
+  .wrap { max-width:940px; margin:0 auto; padding:56px 24px 64px; }
+  .demo { display:inline-block; background:#FFE3D6; color:#9A3412; font-size:13px; font-weight:600; padding:4px 12px; border-radius:99px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px, 4.6vw, 46px); line-height:1.05; font-weight:850; letter-spacing:-.02em; margin:0 0 28px; max-width:20ch; }
+  h2 { font-size:20px; font-weight:800; margin:0 0 18px; letter-spacing:-.01em; }
+  section { margin-top:56px; }
+
+  .filters { position:sticky; top:0; z-index:5; display:flex; gap:10px; flex-wrap:wrap; padding:12px 0; background:var(--bg); }
+  select { font:inherit; font-size:15px; font-weight:600; color:var(--ink); padding:10px 40px 10px 16px; border:1.5px solid var(--line); border-radius:99px; background:var(--white);
+           appearance:none; cursor:pointer; max-width:100%;
+           background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314213D' stroke-width='2'/%3E%3C/svg%3E");
+           background-repeat:no-repeat; background-position:right 16px center; }
+  select:hover { border-color:#C9D1DD; } select:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--rec); outline-offset:2px; }
 
   /* headline tiles */
-  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
-  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; align-items:center; gap:18px; }
-  .ring { --p:0; width:74px; height:74px; flex:none; border-radius:50%; display:grid; place-items:center;
-          background:conic-gradient(var(--c) calc(var(--p) * 1%), var(--track) 0); }
-  .ring span { width:58px; height:58px; border-radius:50%; background:#fff; display:grid; place-items:center; font-weight:700; font-size:17px; }
-  .tile .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
-  .tile .v { font-size:24px; font-weight:750; line-height:1.2; margin:2px 0; }
-  .tile .s { font-size:13px; color:var(--muted); }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px; }
+  .tile { border-radius:20px; padding:24px 26px; display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--white); }
+  .tile.dark { background:var(--ink); color:#fff; }
+  .tile .k { font-size:15px; color:var(--soft); }
+  .tile.dark .k { color:#AEB8CC; }
+  .tile .v { font-size:clamp(24px, 3.4vw, 34px); font-weight:850; line-height:1.1; margin-top:6px; }
+  .ring { --p:0; width:84px; height:84px; flex:none; border-radius:50%; display:grid; place-items:center;
+          background:conic-gradient(var(--c) calc(var(--p) * 1%), var(--rt) 0); }
+  .ring span { width:66px; height:66px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:19px; background:var(--rb); }
 
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
-  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
-  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  /* leaderboard */
+  .legend { display:flex; gap:18px; font-size:14px; color:var(--soft); margin:-6px 0 16px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:7px; vertical-align:-1px; }
+  .row { display:grid; grid-template-columns:28px 150px 1fr 70px; gap:14px; align-items:center; padding:9px 10px; margin:0 -10px; border-radius:12px; cursor:pointer; }
+  .row:hover { background:var(--white); }
+  .rank { color:#A3ADBF; font-weight:700; font-size:14px; text-align:right; }
+  .name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row.focus .name { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px; text-decoration-color:var(--m2); }
+  .bar { display:flex; height:14px; background:var(--track); border-radius:99px; overflow:hidden; }
+  .bar i { height:100%; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .num b { font-size:17px; font-weight:800; } .num span { color:#9AA5B8; font-size:14px; }
+  .more { margin-top:12px; font:inherit; font-size:14px; font-weight:700; color:var(--top); background:none; border:none; padding:6px 0; cursor:pointer; }
 
-  /* brand bars */
-  .row { display:grid; grid-template-columns:130px 1fr 64px; gap:12px; align-items:center; padding:4px 6px; margin:0 -6px; border-radius:8px; cursor:pointer; }
-  .row:hover { background:#f7f9fa; }
-  .bar { display:flex; height:22px; background:var(--track); border-radius:6px; overflow:hidden; }
-  .bar i { height:100%; transition:filter .1s; } .bar i:hover { filter:brightness(.9); }
-  .frac { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .frac b { font-size:16px; } .frac span { color:var(--muted); font-size:13px; }
-  .row.focus .name { color:var(--focus); font-weight:700; }
-  .more { margin-top:10px; font-size:13px; color:var(--top); background:none; border:none; padding:0; cursor:pointer; font-weight:600; }
+  /* by model */
+  .bm-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .bm-head h2 { margin:0; }
+  .seg { display:inline-flex; background:var(--track); border-radius:99px; padding:4px; }
+  .seg button { font:inherit; font-size:14px; font-weight:600; border:none; background:none; padding:7px 16px; border-radius:99px; cursor:pointer; color:var(--soft); }
+  .seg button.on { background:var(--white); color:var(--ink); box-shadow:0 1px 3px rgba(20,33,61,.12); }
+  table { width:100%; border-collapse:collapse; }
+  th { font-size:14px; font-weight:700; color:var(--soft); text-align:center; padding:0 10px 12px; }
+  th:first-child { text-align:left; padding-left:0; }
+  td { padding:10px; border-top:1px solid var(--line); vertical-align:middle; }
+  td:first-child { padding-left:0; font-weight:700; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:0; }
+  .cell { display:flex; align-items:center; gap:10px; cursor:pointer; padding:4px 6px; border-radius:10px; }
+  .cell:hover { background:var(--white); }
+  .cell .bar { flex:1; height:10px; }
+  .cell .num { min-width:52px; } .cell .num b { font-size:15px; }
 
-  /* tables */
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th { color:var(--muted); font-weight:600; font-size:12px; text-align:center; padding:8px; border-bottom:1px solid var(--line); }
-  th:first-child { text-align:left; }
-  td { padding:8px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  tr:last-child td { border-bottom:none; }
-  .mcell { display:flex; align-items:center; gap:8px; cursor:pointer; }
-  .mbar { flex:1; height:10px; background:var(--track); border-radius:5px; overflow:hidden; } .mbar i { display:block; height:100%; border-radius:5px; }
-  .mcell .frac { min-width:46px; font-size:13px; }
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
-  .seg { display:inline-flex; background:var(--track); border-radius:9px; padding:3px; }
-  .seg button { font:inherit; font-size:13px; border:none; background:none; padding:5px 12px; border-radius:7px; cursor:pointer; color:var(--muted); }
-  .seg button.on { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  /* top pick per question */
+  .pick { display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px; border-radius:12px; cursor:pointer; }
+  .pick:hover { background:var(--white); }
+  .pick b { font-size:16px; font-weight:800; }
+  .dots { display:flex; gap:3px; } .dots i { width:8px; height:8px; border-radius:50%; background:var(--men); }
 
-  /* top pick by question */
-  td.q { max-width:300px; }
-  .pick { display:inline-flex; flex-direction:column; align-items:center; gap:3px; padding:6px 10px; border-radius:10px; cursor:pointer; min-width:110px; }
-  .pick:hover { background:#f2f5f6; }
-  .pick b { font-size:14px; } .pick .none { color:var(--muted); font-weight:500; }
-  .dots { display:flex; gap:2px; } .dots i { width:7px; height:7px; border-radius:50%; background:var(--track); } .dots i.on { background:var(--top); }
-  td.c { text-align:center; }
-
-  .site { display:grid; grid-template-columns:200px 1fr 64px; gap:12px; align-items:center; padding:4px 0; font-size:14px; }
+  /* websites */
+  .site { display:grid; grid-template-columns:220px 1fr 70px; gap:14px; align-items:center; padding:7px 0; }
   .site > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .site .bar { height:12px; } .site .bar i { background:#8fa4b8; }
-  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:28px; line-height:1.7; }
+  .site .bar i { background:#8C9BB3; }
 
-  #tip { position:fixed; z-index:50; pointer-events:none; background:#1d2126; color:#fff; font-size:13px; padding:6px 10px; border-radius:8px; white-space:nowrap; opacity:0; transition:opacity .08s; }
-  dialog { max-width:720px; width:92vw; border:none; border-radius:14px; padding:0; box-shadow:0 20px 60px rgba(0,0,0,.25); }
-  dialog::backdrop { background:rgba(20,24,28,.45); }
-  .dh { display:flex; justify-content:space-between; align-items:center; padding:16px 22px; border-bottom:1px solid var(--line); }
-  .db { padding:10px 22px 20px; max-height:72vh; overflow:auto; }
-  .ans { border-bottom:1px solid var(--line); } .ans summary { cursor:pointer; padding:12px 0; font-size:14px; }
-  .ans .txt { white-space:pre-wrap; background:var(--bg); border-radius:10px; padding:12px; font-size:14px; margin-bottom:12px; }
-  .chip { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; margin:2px 2px 2px 0; background:#eef0f3; }
-  .chip.recommended { background:#dcefec; } .chip.warned_against { background:#f7dcde; color:#a1262b; }
-  button.x { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; }
-  a { color:var(--top); }
-  .commentary { border:2px solid #fbe4d3; }
-  @media (max-width:720px) { .tiles { grid-template-columns:1fr; } .row { grid-template-columns:90px 1fr 56px; } .site { grid-template-columns:120px 1fr 56px; } h1 { font-size:24px; } }
+  .commentary { background:var(--white); border-radius:20px; padding:24px 26px; }
+  .foot { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--soft); font-size:13px; line-height:1.7; max-width:70ch; }
+
+  #tip { position:fixed; z-index:50; pointer-events:none; background:var(--ink); color:#fff; font-size:13px; font-weight:600; padding:7px 11px; border-radius:9px; white-space:nowrap; opacity:0; transition:opacity .1s; }
+
+  /* answers pop-up */
+  dialog { width:min(720px, 94vw); max-height:86vh; border:none; border-radius:22px; padding:0; color:var(--ink); background:var(--white); box-shadow:0 30px 80px rgba(20,33,61,.3); }
+  dialog::backdrop { background:rgba(20,33,61,.4); }
+  dialog[open] { animation:pop .16s ease-out; } @keyframes pop { from { transform:translateY(8px); opacity:0; } }
+  .dh { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:24px 26px 12px; }
+  .dh h3 { margin:0; font-size:28px; font-weight:850; line-height:1.1; }
+  .dh .ctx { color:var(--soft); font-size:14px; margin-top:6px; }
+  .close { flex:none; width:36px; height:36px; border-radius:50%; border:none; background:var(--track); font-size:20px; line-height:1; cursor:pointer; color:var(--ink); }
+  .db { padding:4px 26px 24px; overflow:auto; max-height:calc(86vh - 110px); }
+  .ans { border-top:1px solid var(--line); }
+  .ans summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:14px 0; }
+  .ans summary::-webkit-details-marker { display:none; }
+  .ans .who { font-weight:700; } .ans .q { color:var(--soft); font-weight:400; }
+  .badge { font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; background:#EAF0FF; color:var(--top); white-space:nowrap; }
+  .txt { background:var(--bg); border-radius:14px; padding:16px 18px; font-size:15px; line-height:1.6; margin-bottom:12px; max-width:68ch; }
+  .txt mark { background:#FFE3D6; color:inherit; padding:0 2px; border-radius:3px; }
+  .txt ul { margin:6px 0; padding-left:20px; }
+  .src { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .src a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; background:var(--track); padding:5px 10px; border-radius:99px; }
+  .src a:hover { background:var(--rec); }
+
+  @media (max-width:720px) {
+    .tiles { grid-template-columns:1fr; }
+    .row { grid-template-columns:22px 96px 1fr 58px; gap:10px; }
+    .site { grid-template-columns:120px 1fr 58px; }
+    .wrap { padding-top:36px; }
+  }
+  @media (prefers-reduced-motion:reduce) { dialog[open] { animation:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div id="demo" class="demo" hidden>Demo data. Not real results.</div>
-  <h1 id="title"></h1>
+  <div id="demo" class="demo" hidden>Demo data</div>
+  <h1 class="wide" id="title"></h1>
 
   <div class="filters">
     <select id="fModel" aria-label="Model"></select>
@@ -98,36 +125,39 @@
 
   <div class="tiles" id="tiles"></div>
 
-  <section class="card">
-    <div class="head"><div><h2>Brands</h2><div class="sub">Hover a bar for details · click a brand to read its answers</div></div>
-      <div class="legend"><span><i style="background:var(--top)"></i>Top pick</span><span><i style="background:var(--rec)"></i>Recommended</span><span><i style="background:var(--men)"></i>Mentioned</span><span><i style="background:var(--warn)"></i>Warned against</span></div></div>
+  <section>
+    <h2 class="wide">Brands</h2>
+    <div class="legend"><span><i style="background:var(--top)"></i>Top pick</span><span><i style="background:var(--rec)"></i>Recommended</span><span><i style="background:var(--men)"></i>Mentioned</span></div>
     <div id="chart"></div>
     <button class="more" id="moreBtn"></button>
   </section>
 
-  <section class="card" id="byModelCard">
-    <div class="head"><h2>By model</h2>
-      <div class="seg" id="bmSeg"><button data-k="mentioned" class="on">Mentioned</button><button data-k="top_pick">Top pick</button></div></div>
+  <section id="byModel">
+    <div class="bm-head"><h2 class="wide">By model</h2>
+      <div class="seg" id="bmSeg" role="group" aria-label="Measure"><button data-k="mentioned" class="on">Mentioned</button><button data-k="top_pick">Top pick</button></div></div>
     <table><thead id="bmHead"></thead><tbody id="bmBody"></tbody></table>
   </section>
 
-  <section class="card">
-    <div class="head"><div><h2>Top pick for each question</h2><div class="sub">Each model's most frequent #1 and how many of its runs picked it · click to read</div></div></div>
+  <section>
+    <h2 class="wide">Top pick by question</h2>
     <table><thead id="tpHead"></thead><tbody id="tpBody"></tbody></table>
   </section>
 
-  <section class="card">
-    <div class="head"><h2>Websites the models cited</h2></div>
+  <section>
+    <h2 class="wide">Websites cited</h2>
     <div id="sites"></div>
   </section>
 
-  __COMMENTARY__
+  <section id="commentary" hidden>__COMMENTARY__</section>
 
   <p class="foot" id="foot"></p>
 </div>
 
-<div id="tip"></div>
-<dialog id="dlg"><div class="dh"><b id="dTitle"></b><button class="x" onclick="dlg.close()">Close</button></div><div class="db" id="dBody"></div></dialog>
+<div id="tip" role="tooltip"></div>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh"><div><h3 class="wide" id="dTitle"></h3><div class="ctx" id="dCtx"></div></div><button class="close" aria-label="Close" onclick="dlg.close()">×</button></div>
+  <div class="db" id="dBody"></div>
+</dialog>
 
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -135,109 +165,122 @@ const D = JSON.parse(document.getElementById('data').textContent), M = D.meta;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = (k, n) => n ? Math.round(100 * k / n) : 0;
-const frac = (k, n) => `<span class="frac"><b>${k}</b><span>/${n}</span></span>`;
-const COLORS = ['#127a72', '#5b5bd6', '#d9661a', '#8a6d3b'];
-const color = m => COLORS[M.models.indexOf(m) % COLORS.length];
-let showAll = false, bmKey = 'mentioned';
+const num = (k, n) => `<span class="num"><b>${k}</b><span>/${n}</span></span>`;
+const COLORS = ['#2F5BFF', '#FF7A3D', '#14213D', '#7C5CFF'];
+const color = mm => COLORS[M.models.indexOf(mm) % COLORS.length];
 
+// Short question labels: drop the words every question shares ("What's the best energy drink").
+const SHORT = (() => {
+  const qs = M.questions, words = qs.map(q => q.replace(/\?$/, '').split(' '));
+  let k = 0; while (words.every(w => w[k] && w[k] === words[0][k])) k++;
+  return words.map(w => { const s = w.slice(k).join(' ') || w.join(' '); return s[0].toUpperCase() + s.slice(1); });
+})();
+
+let showAll = false, bmKey = 'mentioned';
 $('demo').hidden = !M.mock;
 $('title').textContent = `Which ${M.category} brands do AI models recommend?`;
-$('fModel').innerHTML = '<option value="all">All models</option>' + M.models.map(m => `<option>${esc(m)}</option>`).join('');
+$('fModel').innerHTML = '<option value="all">All models</option>' + M.models.map(mm => `<option>${esc(mm)}</option>`).join('');
 $('fQuestion').innerHTML = '<option value="all">All questions</option>' + M.questions.map((q, i) => `<option value="${i}">${esc(q)}</option>`).join('');
+if ($('commentary').textContent.trim()) $('commentary').hidden = false;
 
 const sel = () => ({ m: $('fModel').value, q: $('fQuestion').value });
-const inSel = (model, qi) => { const s = sel(); return (s.m === 'all' || model === s.m) && (s.q === 'all' || qi == s.q); };
+const inSel = a => { const s = sel(); return (s.m === 'all' || a.model_requested === s.m) && (s.q === 'all' || a.q_index == s.q); };
 const withFocus = (list, n) => list.some(b => b.brand === M.focus) ? list :
-  list.concat([{ brand: M.focus, n, mentioned: 0, recommended: 0, warned_against: 0, top_pick: 0 }]);
+  list.concat([{ brand: M.focus, n, mentioned: 0, recommended: 0, top_pick: 0 }]);
 
 function render() {
   const { m, q } = sel(), v = D.views[`${m}|${q}`], n = v.n;
 
-  // Two headline tiles
   const mostM = v.brands[0], mostT = v.brands.slice().sort((a, b) => b.top_pick - a.top_pick)[0];
-  const tile = (label, b, k, c) => b && k ? `<div class="tile"><div class="ring" style="--p:${pct(k, n)};--c:${c}"><span>${pct(k, n)}%</span></div>
-      <div><div class="k">${label}</div><div class="v">${esc(b.brand)}</div><div class="s">${k} of ${n} answers</div></div></div>`
-    : `<div class="tile"><div><div class="k">${label}</div><div class="v">—</div></div></div>`;
-  $('tiles').innerHTML = tile('Most mentioned', mostM, mostM?.mentioned, 'var(--rec)') + tile('Most top picks', mostT, mostT?.top_pick, 'var(--top)');
+  const tile = (label, b, k, dark) => `<div class="tile ${dark ? 'dark' : ''}" data-tip="${b ? `${esc(b.brand)}: ${k} of ${n} answers` : ''}">
+      <div><div class="k">${label}</div><div class="v wide">${b && k ? esc(b.brand) : '—'}</div></div>
+      <div class="ring" style="--p:${pct(k, n)};--c:${dark ? '#2F5BFF' : '#2F5BFF'};--rt:${dark ? '#2A3756' : '#EBEEF3'};--rb:${dark ? '#14213D' : '#fff'}"><span>${pct(k, n)}%</span></div></div>`;
+  $('tiles').innerHTML = tile('Most mentioned', mostM, mostM?.mentioned || 0, false) + tile('Most top picks', mostT, mostT?.top_pick || 0, true);
 
-  // Brand bars: stacked segments, each with its own hover text
   const brands = withFocus(v.brands, n);
   let shown = showAll ? brands : brands.slice(0, 10);
   if (!shown.some(b => b.brand === M.focus)) shown = shown.concat(brands.filter(b => b.brand === M.focus));
   $('chart').innerHTML = shown.map(b => {
-    const top = b.top_pick, rec = Math.max(0, b.recommended - top), warn = b.warned_against,
-          men = Math.max(0, b.mentioned - top - rec - warn);
-    const seg = (k, c, label) => k ? `<i style="width:${100 * k / n}%;background:${c}" data-tip="${esc(b.brand)}: ${label} in ${k} of ${n} answers"></i>` : '';
-    return `<div class="row ${b.brand === M.focus ? 'focus' : ''}" data-brand="${esc(b.brand)}"><span class="name">${esc(b.brand)}</span>
-      <div class="bar">${seg(top, 'var(--top)', 'top pick')}${seg(rec, 'var(--rec)', 'recommended')}${seg(men, 'var(--men)', 'mentioned in passing')}${seg(warn, 'var(--warn)', 'warned against')}</div>
-      ${frac(b.mentioned, n)}</div>`;
+    const top = b.top_pick, rec = Math.max(0, b.recommended - top), men = Math.max(0, b.mentioned - top - rec);
+    const seg = (k, c, label) => k ? `<i style="width:${100 * k / n}%;background:${c}" data-tip="${label}: ${k}"></i>` : '';
+    const rank = brands.indexOf(b) + 1;
+    return `<div class="row ${b.brand === M.focus ? 'focus' : ''}" data-brand="${esc(b.brand)}" tabindex="0">
+      <span class="rank">${b.mentioned ? rank : ''}</span><span class="name">${esc(b.brand)}</span>
+      <div class="bar">${seg(top, 'var(--top)', 'Top pick')}${seg(rec, 'var(--rec)', 'Recommended')}${seg(men, 'var(--men)', 'Mentioned')}</div>
+      ${num(b.mentioned, n)}</div>`;
   }).join('');
   $('moreBtn').hidden = brands.length <= 10;
-  $('moreBtn').textContent = showAll ? 'Show top 10' : `Show all ${brands.length} brands`;
+  $('moreBtn').textContent = showAll ? 'Show fewer' : `Show all ${brands.length}`;
 
-  // By model: one column per model, mini bar + count
-  $('byModelCard').hidden = m !== 'all' || M.models.length < 2;
+  $('byModel').hidden = m !== 'all' || M.models.length < 2;
   const per = M.models.map(mm => D.views[`${mm}|${q}`]);
-  const order = withFocus(v.brands.slice().sort((a, b) => b[bmKey] - a[bmKey]).slice(0, 8), n).map(b => b.brand);
-  $('bmHead').innerHTML = `<tr><th>Brand</th>${M.models.map(mm => `<th><span class="dot" style="background:${color(mm)}"></span>${esc(mm)}</th>`).join('')}</tr>`;
-  $('bmBody').innerHTML = order.map(br => `<tr><td style="${br === M.focus ? 'color:var(--focus);font-weight:700' : ''}">${esc(br)}</td>${per.map((view, i) => {
+  const order = withFocus(v.brands.slice().sort((a, b) => b[bmKey] - a[bmKey]).filter(b => b[bmKey]).slice(0, 8), n).map(b => b.brand);
+  $('bmHead').innerHTML = `<tr><th></th>${M.models.map(mm => `<th><span class="dot" style="background:${color(mm)}"></span>${esc(mm)}</th>`).join('')}</tr>`;
+  $('bmBody').innerHTML = order.map(br => `<tr><td>${esc(br)}</td>${per.map((view, i) => {
     const k = (view.brands.find(x => x.brand === br) || {})[bmKey] || 0;
-    return `<td><div class="mcell" data-brand="${esc(br)}" data-model="${esc(M.models[i])}" data-tip="${esc(M.models[i])}: ${bmKey === 'top_pick' ? 'top pick' : 'mentioned'} in ${k} of ${view.n}">
-      <div class="mbar"><i style="width:${pct(k, view.n)}%;background:${color(M.models[i])}"></i></div>${frac(k, view.n)}</div></td>`; }).join('')}</tr>`).join('');
+    return `<td><div class="cell" data-brand="${esc(br)}" data-model="${esc(M.models[i])}" tabindex="0">
+      <div class="bar"><i style="width:${pct(k, view.n)}%;background:${color(M.models[i])}"></i></div>${num(k, view.n)}</div></td>`; }).join('')}</tr>`).join('');
 
-  // Top pick for each question
   const models = m === 'all' ? M.models : [m];
-  const qs = M.questions.map((t, i) => i).filter(i => q === 'all' || i == q);
-  $('tpHead').innerHTML = `<tr><th>Question</th>${models.map(mm => `<th><span class="dot" style="background:${color(mm)}"></span>${esc(mm)}</th>`).join('')}</tr>`;
-  $('tpBody').innerHTML = qs.map(i => `<tr><td class="q">${esc(M.questions[i])}</td>${models.map(mm => {
+  const qs = M.questions.map((_, i) => i).filter(i => q === 'all' || i == q);
+  $('tpHead').innerHTML = `<tr><th></th>${models.map(mm => `<th><span class="dot" style="background:${color(mm)}"></span>${esc(mm)}</th>`).join('')}</tr>`;
+  $('tpBody').innerHTML = qs.map(i => `<tr><td>${esc(SHORT[i])}</td>${models.map(mm => {
     const c = D.consistency.find(x => x.model === mm && x.q_index === i);
-    if (!c) return '<td class="c">—</td>';
-    const none = c.modal_top_pick === 'none';
-    const dots = Array.from({ length: c.n }, (_, j) => `<i class="${j < c.modal_top_pick_count ? 'on' : ''}"></i>`).join('');
-    return `<td class="c"><span class="pick" data-model="${esc(mm)}" data-q="${i}" data-tip="${c.modal_top_pick_count} of ${c.n} runs: ${none ? 'no single top pick' : esc(c.modal_top_pick)}">
-      <b class="${none ? 'none' : ''}">${none ? 'No clear pick' : esc(c.modal_top_pick)}</b><span class="dots">${dots}</span></span></td>`; }).join('')}</tr>`).join('');
+    if (!c) return '<td></td>';
+    const dots = Array.from({ length: c.n }, (_, j) => `<i style="${j < c.modal_top_pick_count ? `background:${color(mm)}` : ''}"></i>`).join('');
+    return `<td><div class="pick" data-model="${esc(mm)}" data-q="${i}" tabindex="0" data-tip="${c.modal_top_pick_count} of ${c.n} runs">
+      <b class="wide">${c.modal_top_pick === 'none' ? '—' : esc(c.modal_top_pick)}</b><span class="dots">${dots}</span></div></td>`; }).join('')}</tr>`).join('');
 
-  // Cited websites
-    $('sites').innerHTML = v.domains.slice(0, 8).map(d => `<div class="site" data-tip="Cited in ${d.answers} of ${d.n} answers"><span>${esc(d.domain)}</span>
-    <div class="bar"><i style="width:${pct(d.answers, d.n)}%"></i></div>${frac(d.answers, d.n)}</div>`).join('') || '<div class="sub">No websites cited.</div>';
+  $('sites').innerHTML = v.domains.slice(0, 8).map(d => `<div class="site"><span>${esc(d.domain)}</span>
+    <div class="bar"><i style="width:${pct(d.answers, d.n)}%"></i></div>${num(d.answers, d.n)}</div>`).join('') || '<p style="color:var(--soft)">No websites cited.</p>';
 }
 
-// One small footer line: what was run, and the limits
-const runs = D.answers.length, fails = D.excluded.length;
-$('foot').innerHTML = [
-  `${M.questions.length} questions × ${M.repeats} runs × ${M.models.length} models, web search on, ${esc(M.location)}, ${esc(M.first_call.slice(0, 10))}.`,
-  `${runs} answers${fails ? `, ${fails} failed or excluded` : ''}.${D.review ? ` Hand check: top pick wrong in ${D.review.top_pick.wrong} of ${D.review.top_pick.reviewed}.` : ''}`,
-  'API answers can differ from chat apps. Small sample, one point in time. Measures recommendations, not purchases.'
-].join('<br>');
+$('foot').textContent = `${M.questions.length} questions, asked ${M.repeats} times each to ${M.models.join(' and ')} with web search on (${M.location}, ${M.first_call.slice(0, 10)}). `
+  + `When an answer doesn't name one winner, the first brand it recommends counts as its top pick. `
+  + (D.excluded.length ? `${D.excluded.length} runs failed and are left out. ` : '')
+  + (D.review ? `Hand check: top pick wrong in ${D.review.top_pick.wrong} of ${D.review.top_pick.reviewed}. ` : '')
+  + `API answers can differ from chat apps, and this is a small sample from one point in time. It measures recommendations, not sales.`;
 
-// Answers pop-up (opened from a brand, a model cell or a top-pick cell)
-function openAnswers(title, filter) {
+// Light markdown: **bold**, bullet lines, [text](url) -> text. Highlights the brand you clicked.
+function pretty(text, brand) {
+  let h = esc(text.replace(/^\[DEMO DATA\]\s*/, ''))
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  h = h.split('\n').map(l => /^\s*[-•]\s+/.test(l) ? `<li>${l.replace(/^\s*[-•]\s+/, '')}</li>` : l).join('\n')
+       .replace(/(<li>.*<\/li>\n?)+/g, x => `<ul>${x.replace(/\n/g, '')}</ul>`).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+  if (brand) h = h.replace(new RegExp(`(${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark>$1</mark>');
+  return h;
+}
+function openAnswers(title, ctx, filter, brand) {
   const list = D.answers.filter(filter);
-  $('dTitle').textContent = `${title} · ${list.length} answer${list.length === 1 ? '' : 's'}`;
-  $('dBody').innerHTML = list.map(a => `<details class="ans"><summary><b>${esc(a.model_requested)}</b> · ${esc(M.questions[a.q_index])}
-      ${a.top_pick !== 'none' ? ` · top pick <b>${esc(a.top_pick)}</b>` : ''}</summary>
-    <div class="txt">${esc(a.answer_text)}</div>
-    <div>${a.brands.map(b => `<span class="chip ${b.stance}">${esc(b.brand)}</span>`).join('')}</div>
-    ${a.sources.length ? `<p style="font-size:13px">${a.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(new URL(s.url).hostname.replace('www.', ''))}</a>`).join(' · ')}</p>` : ''}
-  </details>`).join('') || '<p class="sub">No answers.</p>';
+  $('dTitle').textContent = title;
+  $('dCtx').textContent = `${list.length} answer${list.length === 1 ? '' : 's'}${ctx ? ' · ' + ctx : ''}`;
+  $('dBody').innerHTML = list.map(a => `<details class="ans"><summary>
+      <span><span class="dot" style="background:${color(a.model_requested)}"></span><span class="who">${esc(a.model_requested)}</span> <span class="q">${esc(SHORT[a.q_index])}</span></span>
+      ${a.top_pick !== 'none' ? `<span class="badge">#1 ${esc(a.top_pick)}</span>` : ''}</summary>
+    <div class="txt">${pretty(a.answer_text, brand)}</div>
+    ${a.sources.length ? `<div class="src">${a.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(new URL(s.url).hostname.replace('www.', ''))}</a>`).join('')}</div>` : ''}
+  </details>`).join('');
   dlg.showModal();
 }
 const has = (a, br) => a.brands.some(b => b.brand === br);
-document.addEventListener('click', e => {
-  const row = e.target.closest('.row'), cell = e.target.closest('.mcell'), pick = e.target.closest('.pick');
-  if (row) openAnswers(row.dataset.brand, a => inSel(a.model_requested, a.q_index) && has(a, row.dataset.brand));
-  else if (cell) openAnswers(`${cell.dataset.brand} · ${cell.dataset.model}`, a => a.model_requested === cell.dataset.model && inSel(a.model_requested, a.q_index) && has(a, cell.dataset.brand));
-  else if (pick) openAnswers(`${pick.dataset.model} · ${M.questions[pick.dataset.q]}`, a => a.model_requested === pick.dataset.model && a.q_index == pick.dataset.q);
-});
+function activate(t) {
+  const s = sel(), ctxQ = s.q === 'all' ? '' : SHORT[s.q];
+  if (t.matches('.row')) openAnswers(t.dataset.brand, [s.m === 'all' ? '' : s.m, ctxQ].filter(Boolean).join(' · '), a => inSel(a) && has(a, t.dataset.brand), t.dataset.brand);
+  else if (t.matches('.cell')) openAnswers(t.dataset.brand, [t.dataset.model, ctxQ].filter(Boolean).join(' · '), a => a.model_requested === t.dataset.model && (s.q === 'all' || a.q_index == s.q) && has(a, t.dataset.brand), t.dataset.brand);
+  else if (t.matches('.pick')) openAnswers(SHORT[t.dataset.q], t.dataset.model, a => a.model_requested === t.dataset.model && a.q_index == t.dataset.q);
+}
+document.addEventListener('click', e => { const t = e.target.closest('.row, .cell, .pick'); if (t) activate(t); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.row, .cell, .pick')) activate(e.target); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-// Hover tooltip
 const tip = $('tip');
 document.addEventListener('mousemove', e => {
   const t = e.target.closest('[data-tip]');
-  if (!t) { tip.style.opacity = 0; return; }
+  if (!t || !t.dataset.tip || dlg.open) { tip.style.opacity = 0; return; }
   tip.textContent = t.dataset.tip; tip.style.opacity = 1;
-  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
-  tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 18) + 'px';
 });
 
 $('bmSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return;
