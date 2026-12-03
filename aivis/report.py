@@ -29,10 +29,12 @@ def _views(rows: list[dict], models: list[str], n_q: int) -> dict:
 
 def build_report(cfg: dict) -> Path:
     d = data_dir(cfg)
-    raw = latest_by_call(read_jsonl(d / "raw.jsonl"))
+    models = [m["model"] for m in cfg["active_models"]]
+    # Only the models this study is set to use. Answers from a model that was later switched off stay
+    # saved in raw.jsonl but don't count in the report.
+    raw = {k: v for k, v in latest_by_call(read_jsonl(d / "raw.jsonl")).items() if v["model_requested"] in models}
     ext = renormalize(latest_by_call(read_jsonl(d / "extractions.jsonl")), raw)
     rows, excluded = metrics.build_rows(raw, ext)
-    models = [m["model"] for m in cfg["active_models"]]
     review = json.loads((d / "review_score.json").read_text()) if (d / "review_score.json").exists() else None
     answers = []
     for cid, r in raw.items():

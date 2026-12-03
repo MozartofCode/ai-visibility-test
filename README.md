@@ -14,7 +14,7 @@ It's small, transparent and cheap to run. Every answer is saved, every number ca
 
 ![AI Shelf demo: setting up a study, running it, and reading the results](assets/demo.gif)
 
-A real run in AI Shelf: category *energy drinks*, brand *Bloom*, five questions, **Run study**, then the results. ([MP4 version](assets/demo.mp4) · [the interactive report from this run](https://mozartofcode.github.io/ai-visibility-test/energy-drinks/))
+A real run in AI Shelf: category *energy drinks*, brand *Bloom*, five questions, Claude as the model, **Run study**, then the results (50 answers: 5 questions × 10 runs). This demo uses only Claude, but you can pick any mix of OpenAI, Anthropic and Groq models. ([MP4 version](assets/demo.mp4) · [the interactive report from this run](https://mozartofcode.github.io/ai-visibility-test/energy-drinks/))
 
 ---
 
