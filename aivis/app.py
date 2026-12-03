@@ -74,7 +74,7 @@ def form_to_cfg(form: dict) -> dict:
            "focus_brand": form.get("focus_brand", "").strip() or "—",
            "questions": questions,
            "repeats": REPEATS,
-           "max_spend_usd": max(0.5, min(100.0, float(form.get("max_spend_usd", 5)))),
+           "max_spend_usd": base["max_spend_usd"],  # safety cap, set in config.yaml (not shown on the page)
            "location": LOCATION,
            "models": models}
     return cfg

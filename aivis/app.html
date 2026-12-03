@@ -40,8 +40,6 @@
   .chip { display:inline-flex; align-items:center; gap:8px; padding:10px 15px; border-radius:99px; border:1.5px solid var(--line); background:var(--white); font:inherit; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink); }
   .chip.on { border-color:var(--ink); background:var(--ink); color:#fff; }
   .chip:disabled { opacity:.45; cursor:not-allowed; } .chip small { font-weight:500; }
-  .money { position:relative; } .money::before { content:"$"; position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--soft); font-weight:600; }
-  .money input { padding-left:28px; }
 
   .go { background:var(--ink); color:#fff; border-radius:22px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
   .go p { margin:0; font-size:18px; font-weight:700; max-width:30ch; }
@@ -99,16 +97,13 @@
       <button class="add" id="addQ">+ Add question</button>
     </div>
 
-    <div class="panel settings">
+    <div class="panel">
       <div><label class="f">Models</label><div class="chips" id="models"></div></div>
-      <div><label class="f" for="limit">Spending limit</label><div class="money"><input id="limit" type="number" min="0.5" max="100" step="0.5"></div></div>
     </div>
 
     <div class="go">
       <p id="summary"></p>
       <div class="btns">
-        <button class="btn ghost" id="runDemo">Try with demo data</button>
-        <button class="btn ghost" id="runPilot">Test one question</button>
         <button class="btn primary" id="runFull">Run study</button>
       </div>
     </div>
@@ -154,7 +149,6 @@ function load(st) {
   $('category').value = st?.category || '';
   $('focus').value = st?.focus_brand && st.focus_brand !== '—' ? st.focus_brand : '';
   $('questions').innerHTML = ''; (st?.questions?.length ? st.questions : ['', '', '']).forEach(qRow);
-  $('limit').value = st?.max_spend_usd || 5;
   picked = new Set(st?.models || S.models.filter(m => m.has_key).map(m => m.model));
   view = st?.real_report ? 'real' : 'demo';
   renderModels(); summary(); markResults();
@@ -172,18 +166,18 @@ function summary() {
   const q = questions().length, m = picked.size, ok = q && m && $('category').value.trim();
   $('summary').innerHTML = ok ? `Ask ${q} question${q > 1 ? 's' : ''} to ${m} model${m > 1 ? 's' : ''} <span>· 10 times each</span>`
                               : `<span>Add a category, a question and a model to start</span>`;
-  ['runFull', 'runPilot', 'runDemo'].forEach(id => $(id).disabled = !ok || S.job.running);
+  $('runFull').disabled = !ok || S.job.running;
 }
 
 const form = () => ({ name: current && current.category === $('category').value.trim() ? current.slug : '',
-  category: $('category').value, focus_brand: $('focus').value, questions: questions(), models: [...picked], max_spend_usd: +$('limit').value });
+  category: $('category').value, focus_brand: $('focus').value, questions: questions(), models: [...picked] });
 
 async function run(mode) {
-  if (mode !== 'demo' && !confirm(`This uses your API credit. It will stop before spending more than $${(+$('limit').value).toFixed(2)}. Continue?`)) return;
+  if (mode !== 'demo' && !confirm('This uses your API credit. Continue?')) return;
   try { const r = await api('/api/run', { form: form(), mode }); S.job.running = true; summary(); poll(r.study); }
   catch (err) { $('progress').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
-$('runFull').onclick = () => run('full'); $('runPilot').onclick = () => run('pilot'); $('runDemo').onclick = () => run('demo');
+$('runFull').onclick = () => run('full');
 
 // ---- progress (shown under the Run buttons while working)
 const LABEL = { demo: 'Building demo results', pilot: 'Testing one question', full: 'Running the study' };
@@ -208,11 +202,6 @@ function markResults() {
 function renderResults() {
   const j = S.job, st = current;
   let h = '';
-  if (j.mode === 'pilot' && j.result?.answers && st && j.study === st.slug) {
-    h += `<div class="panel"><div class="rhead"><h2 style="margin:0">Test answers</h2><button class="btn primary" onclick="showTab('ask');run('full')">Run full study</button></div>
-      ${j.result.answers.map(a => `<div class="ans"><b>${esc(a.model)}</b>${a.error ? `<div class="err">${esc(a.error)}</div>` :
-        `<div class="txt">${pretty(a.text)}</div><div class="src">${a.sources.slice(0, 6).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join('')}</div>`}</div>`).join('')}</div>`;
-  }
   const kinds = st ? ['real', 'demo'].filter(k => st[k + '_report']) : [];
   if (kinds.length) {
     if (!kinds.includes(view)) view = kinds[0];
@@ -220,7 +209,7 @@ function renderResults() {
     h += `<div class="rhead">${kinds.length > 1 ? `<div class="seg">${kinds.map(k => `<button data-v="${k}" class="${k === view ? 'on' : ''}">${k === 'real' ? 'Real results' : 'Demo'}</button>`).join('')}</div>` : `<b>${view === 'real' ? 'Real results' : 'Demo results'}</b>`}
       <a class="btn light" href="${src}" target="_blank">Open in new tab</a></div><iframe src="${src}" title="Report"></iframe>`;
   } else if (!h) {
-    h = `<div class="panel empty"><h2 class="wide">No results yet</h2><p>Run the study, or try it first with demo data.</p><button class="btn primary" onclick="showTab('ask')">Go to questions</button></div>`;
+    h = `<div class="panel empty"><h2 class="wide">No results yet</h2><p>Add your questions and run the study.</p><button class="btn primary" onclick="showTab('ask')">Go to questions</button></div>`;
   }
   $('results').innerHTML = h;
   $('results').querySelectorAll('.seg button').forEach(b => b.onclick = () => { view = b.dataset.v; renderResults(); });

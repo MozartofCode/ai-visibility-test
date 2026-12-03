@@ -26,11 +26,10 @@ Python 3.9+ works; 3.11+ recommended.
 ```
 
 This opens **AI Shelf** in your browser. On the **Questions** tab, type a category (e.g. coffee), your brand
-and your questions, pick models and a spending limit, then choose **Try with demo data** (free),
-**Test one question** or **Run study**. When it finishes, the **Results** tab shows the report.
+and your questions, pick models, then press **Run study**. When it finishes, the **Results** tab shows the report.
 
 Fixed for every study, on purpose: each question is asked **10 times per model**, and the search
-location is the **United States**. Studies are named after their category; if you change the questions
+location is the **United States**. The spending cap is `max_spend_usd` in `config.yaml` (not shown on the page); the free demo and the one-question test are still available from the command line (`demo`, `pilot`). Studies are named after their category; if you change the questions
 of a study that already has real answers, a new study is created (e.g. `coffee-2`) so results never mix.
 
 The page runs only on your computer (127.0.0.1) and every action that can spend money needs a secret
